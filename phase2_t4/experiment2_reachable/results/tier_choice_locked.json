@@ -1,0 +1,10 @@
+{
+  "locked_at_utc": "2026-12-25T20:19:49Z",
+  "simulator_sha256": "52bafa27047f8ad91e6c20d72cc44a675411df4c4c39483d16c80ab89b1ffd36",
+  "choice": {
+    "0.1": "A4_sparse_profile",
+    "0.3": "A4_sparse_profile",
+    "0.5": "A4_sparse_profile",
+    "1.0": "A4_sparse_profile"
+  }
+}
