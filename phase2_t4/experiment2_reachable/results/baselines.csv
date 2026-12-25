@@ -1,0 +1,11 @@
+method,conv_regret,code_regret
+always r2_s16_b2048 (picked on conv),0.389,1.473
+random configuration (expected),13.701,8.468
+V0_analytical,67.021,15.909
+V1_sparse_coarse,67.021,15.909
+V2_medium_cb,0.113,0.068
+V3_dense_full,0.123,0.068
+A1_no_phase_sep,17.022,15.909
+A2_no_batch_cont,1.256,0.068
+A3_no_queue_sim,67.021,15.909
+A4_sparse_profile,0.095,0.068

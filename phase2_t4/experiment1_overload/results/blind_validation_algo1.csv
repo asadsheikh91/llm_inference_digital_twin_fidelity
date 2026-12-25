@@ -1,0 +1,5 @@
+eps,selected_tier,conv_regret,v3_conv_regret,blind_code_regret,blind_slo_miss_pct,v3_code_regret,grid_gpu_s,grid_savings_pct
+0.1,A4_sparse_profile,9.127,9.174,1.072,0.0,0.232,138.74,67.7
+0.3,A4_sparse_profile,9.127,9.174,1.072,0.0,0.232,138.74,67.7
+0.5,A4_sparse_profile,9.127,9.174,1.072,0.0,0.232,138.74,67.7
+1.0,A4_sparse_profile,9.127,9.174,1.072,0.0,0.232,138.74,67.7

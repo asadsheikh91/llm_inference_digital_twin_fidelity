@@ -1,0 +1,130 @@
+{
+  "frozen_at_utc": "2026-12-25T14:10:55Z",
+  "simulator_sha256": "52bafa27047f8ad91e6c20d72cc44a675411df4c4c39483d16c80ab89b1ffd36",
+  "epsilons": [
+    0.1,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "slo_limits_ms": {
+    "qwen05b": {
+      "tight": [
+        454.7,
+        26.16
+      ],
+      "medium": [
+        909.4,
+        52.33
+      ],
+      "loose": [
+        1818.9,
+        104.66
+      ]
+    },
+    "tinyllama1b": {
+      "tight": [
+        929.3,
+        54.62
+      ],
+      "medium": [
+        1858.6,
+        109.24
+      ],
+      "loose": [
+        3717.3,
+        218.48
+      ]
+    },
+    "qwen7b_awq": {
+      "tight": [
+        4135.6,
+        111.48
+      ],
+      "medium": [
+        8271.1,
+        222.96
+      ],
+      "loose": [
+        16542.3,
+        445.92
+      ]
+    }
+  },
+  "ladder": [
+    "V0_analytical",
+    "V1_sparse_coarse",
+    "A4_sparse_profile",
+    "V2_medium_cb",
+    "V3_dense_full"
+  ],
+  "trace_seed": 2027,
+  "qps": {
+    "qwen05b": {
+      "conv": {
+        "half": 3.047,
+        "full": 6.093
+      },
+      "code": {
+        "half": 4.592,
+        "full": 9.183
+      }
+    },
+    "tinyllama1b": {
+      "conv": {
+        "half": 1.567,
+        "full": 3.135
+      },
+      "code": {
+        "half": 2.289,
+        "full": 4.578
+      }
+    },
+    "qwen7b_awq": {
+      "conv": {
+        "half": 0.448,
+        "full": 0.896
+      },
+      "code": {
+        "half": 0.558,
+        "full": 1.117
+      }
+    }
+  },
+  "loads": {
+    "half": 0.5,
+    "full": 1.0
+  },
+  "slo_multiples": {
+    "tight": 4,
+    "medium": 8,
+    "loose": 16
+  },
+  "exp1_profile": {
+    "qwen05b": {
+      "prefill_ms": 113.68,
+      "decode_b1_ms": 6.541,
+      "decode_b16_ms": 12.205
+    },
+    "tinyllama1b": {
+      "prefill_ms": 232.329,
+      "decode_b1_ms": 13.655,
+      "decode_b16_ms": 22.435
+    },
+    "qwen7b_awq": {
+      "prefill_ms": 1033.891,
+      "decode_b1_ms": 27.87,
+      "decode_b16_ms": 53.28
+    }
+  },
+  "exp1_mean_tokens": {
+    "conv": [
+      760.16,
+      104.52
+    ],
+    "code": [
+      799.92,
+      26.34
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+model_tag,cfg_id,load,failed,s1_p99_ttft_ms,s2_p99_ttft_ms,s1_p99_tpot_ms,s2_p99_tpot_ms,s1_p99_e2e_s,s2_p99_e2e_s
+qwen7b_awq,r2_s16_b512,half,0,1529.12,1491.39,49.444,54.446,7.078,7.577
+qwen7b_awq,r2_s16_b512,full,0,2008.92,2031.33,75.948,76.583,10.183,10.297
