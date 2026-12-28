@@ -2,7 +2,7 @@
 
 **Research question:** How detailed does a simulator ("digital twin") of an LLM serving system need to be before its deployment decisions (number of GPUs, batch limits) are as good as decisions made from real measurements, and how much GPU profiling time does that take?
 
-Authors: Asad Amad, Muhammad Islam, Basharat Hussain
+Authors: Asad Amad, Ahyan Ali Khan, Muhammad Islam, Basharat Hussain
 
 ## Repository structure
 
