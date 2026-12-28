@@ -1,16 +1,30 @@
-# Fidelity Floors for Digital Twins of LLM Inference Clusters
+# Fidelity Floors for Digital Twins of LLM Inference Serving
 
-**Research question:** How much operator-level fidelity does a digital twin of an LLM inference cluster require before its serving decisions (replica count, batch size cap, tensor-parallel degree, model placement) become indistinguishable from those of a perfect-information oracle, and what profiling cost does additional fidelity beyond that point incur?
+**Research question:** How detailed does a simulator ("digital twin") of an LLM serving system need to be before its deployment decisions (number of GPUs, batch limits) are as good as decisions made from real measurements, and how much GPU profiling time does that take?
 
-Course research project, FAST NUCES Islamabad, 2026.
-Authors: Asad Amad, Ahyan Ali Khan
-
-## Status
-Work in progress. C1 proposal stage.
+Authors: Asad Amad, Muhammad Islam, Basharat Hussain
 
 ## Repository structure
-## Environment setup
-## Data access
+
+| Path | Contents |
+|---|---|
+| [`phase2_t4/`](phase2_t4/README.md) | The two real-GPU experiments reported in the paper: notebooks, simulator, raw measurements and results |
+| [`RESULTS.md`](RESULTS.md), `results/`, `scripts/` | Phase 1: CPU-only runs of the unmodified Vidur simulator, without real-GPU measurements |
+| [`FEASIBILITY.md`](FEASIBILITY.md) | Phase 0: feasibility checks |
+| `docs/`, `logs/`, `patches/`, `data/` | Phase 0 and Phase 1 report draft, logs, patches to Vidur and Sarathi-Serve, and other files |
+
 ## Reproducing the results
+
+No GPU needed; takes about a minute:
+
+    pip install -r requirements.txt
+    cd phase2_t4
+    python reproduce.py
+
 ## License
+
+Code: [MIT](LICENSE). The request samples come from the [Azure Public Dataset](https://github.com/Azure/AzurePublicDataset) (CC-BY-4.0).
+
 ## Citation
+
+See [`CITATION.cff`](CITATION.cff).
