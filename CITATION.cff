@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "Fidelity Floors for Digital Twins of LLM Inference Serving: Mapping GPU Profiling Cost and Simulator Mechanisms to Downstream Decision Regret"
+authors:
+  - family-names: Amad
+    given-names: Asad
+    affiliation: "National University of Computer and Emerging Sciences (NUCES), Islamabad"
+  - family-names: Islam
+    given-names: Muhammad
+    affiliation: "James Cook University"
+  - family-names: Hussain
+    given-names: Basharat
+    affiliation: "National University of Computer and Emerging Sciences (NUCES), Islamabad"
+repository-code: "https://github.com/asadsheikh91/llm_inference_digital_twin_fidelity"
+license: MIT
