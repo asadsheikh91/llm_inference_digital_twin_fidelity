@@ -1,0 +1,89 @@
+measurements,trace,scenarios,variant,regret,slo_miss_pct,top1_pct,mape_pct
+repeat 1,chat,6,V0_analytical,33.817,83.333,16.667,73.315
+repeat 1,chat,6,V1_sparse_coarse,33.817,83.333,16.667,64.465
+repeat 1,chat,6,V2_medium_cb,0.083,0.0,83.333,7.235
+repeat 1,chat,6,V3_dense_full,0.083,0.0,83.333,7.09
+repeat 1,chat,6,A1_no_phase_sep,17.491,83.333,16.667,67.42
+repeat 1,chat,6,A2_no_batch_cont,0.0,0.0,100.0,10.055
+repeat 1,chat,6,A3_no_queue_sim,33.817,83.333,16.667,65.695
+repeat 1,chat,6,A4_sparse_profile,0.083,0.0,83.333,11.59
+repeat 1,code,6,V0_analytical,9.926,33.333,33.333,61.46
+repeat 1,code,6,V1_sparse_coarse,9.926,33.333,33.333,49.995
+repeat 1,code,6,V2_medium_cb,0.084,0.0,66.667,8.93
+repeat 1,code,6,V3_dense_full,0.084,0.0,66.667,8.93
+repeat 1,code,6,A1_no_phase_sep,9.926,33.333,33.333,61.015
+repeat 1,code,6,A2_no_batch_cont,0.084,0.0,66.667,9.66
+repeat 1,code,6,A3_no_queue_sim,9.926,33.333,33.333,51.325
+repeat 1,code,6,A4_sparse_profile,0.084,0.0,66.667,10.08
+repeat 1,conv,6,V0_analytical,35.456,66.667,33.333,71.15
+repeat 1,conv,6,V1_sparse_coarse,35.456,66.667,33.333,61.575
+repeat 1,conv,6,V2_medium_cb,0.0,0.0,100.0,6.49
+repeat 1,conv,6,V3_dense_full,0.0,0.0,100.0,5.945
+repeat 1,conv,6,A1_no_phase_sep,35.456,66.667,33.333,65.64
+repeat 1,conv,6,A2_no_batch_cont,0.217,16.667,83.333,8.36
+repeat 1,conv,6,A3_no_queue_sim,35.456,66.667,33.333,62.69
+repeat 1,conv,6,A4_sparse_profile,0.0,0.0,83.333,10.35
+repeat 2,chat,6,V0_analytical,33.974,83.333,16.667,73.77
+repeat 2,chat,6,V1_sparse_coarse,33.974,83.333,16.667,65.065
+repeat 2,chat,6,V2_medium_cb,0.083,0.0,83.333,7.845
+repeat 2,chat,6,V3_dense_full,0.083,0.0,83.333,7.72
+repeat 2,chat,6,A1_no_phase_sep,17.552,83.333,16.667,67.925
+repeat 2,chat,6,A2_no_batch_cont,0.0,0.0,100.0,11.0
+repeat 2,chat,6,A3_no_queue_sim,33.974,83.333,16.667,66.275
+repeat 2,chat,6,A4_sparse_profile,0.083,0.0,83.333,11.42
+repeat 2,code,6,V0_analytical,10.016,33.333,33.333,63.505
+repeat 2,code,6,V1_sparse_coarse,10.016,33.333,33.333,52.525
+repeat 2,code,6,V2_medium_cb,0.08,0.0,66.667,8.81
+repeat 2,code,6,V3_dense_full,0.08,0.0,66.667,8.865
+repeat 2,code,6,A1_no_phase_sep,10.016,33.333,33.333,63.065
+repeat 2,code,6,A2_no_batch_cont,0.08,0.0,66.667,7.59
+repeat 2,code,6,A3_no_queue_sim,10.016,33.333,33.333,53.91
+repeat 2,code,6,A4_sparse_profile,0.08,0.0,66.667,7.695
+repeat 2,conv,6,V0_analytical,35.606,66.667,33.333,71.815
+repeat 2,conv,6,V1_sparse_coarse,35.606,66.667,33.333,62.46
+repeat 2,conv,6,V2_medium_cb,0.0,0.0,100.0,5.37
+repeat 2,conv,6,V3_dense_full,0.0,0.0,100.0,4.885
+repeat 2,conv,6,A1_no_phase_sep,35.606,66.667,33.333,66.37
+repeat 2,conv,6,A2_no_batch_cont,0.426,16.667,83.333,9.43
+repeat 2,conv,6,A3_no_queue_sim,35.606,66.667,33.333,63.55
+repeat 2,conv,6,A4_sparse_profile,0.0,0.0,83.333,8.835
+mean of repeats,chat,6,V0_analytical,33.895,83.333,16.667,73.555
+mean of repeats,chat,6,V1_sparse_coarse,33.895,83.333,16.667,64.775
+mean of repeats,chat,6,V2_medium_cb,0.083,0.0,83.333,7.46
+mean of repeats,chat,6,V3_dense_full,0.083,0.0,83.333,7.32
+mean of repeats,chat,6,A1_no_phase_sep,17.521,83.333,16.667,67.68
+mean of repeats,chat,6,A2_no_batch_cont,0.0,0.0,100.0,10.54
+mean of repeats,chat,6,A3_no_queue_sim,33.895,83.333,16.667,65.995
+mean of repeats,chat,6,A4_sparse_profile,0.083,0.0,83.333,11.22
+mean of repeats,code,6,V0_analytical,9.97,33.333,33.333,62.57
+mean of repeats,code,6,V1_sparse_coarse,9.97,33.333,33.333,51.31
+mean of repeats,code,6,V2_medium_cb,0.083,0.0,83.333,8.26
+mean of repeats,code,6,V3_dense_full,0.083,0.0,83.333,8.31
+mean of repeats,code,6,A1_no_phase_sep,9.97,33.333,33.333,62.125
+mean of repeats,code,6,A2_no_batch_cont,0.083,0.0,83.333,7.675
+mean of repeats,code,6,A3_no_queue_sim,9.97,33.333,33.333,52.72
+mean of repeats,code,6,A4_sparse_profile,0.083,0.0,83.333,8.115
+mean of repeats,conv,6,V0_analytical,35.531,66.667,33.333,71.495
+mean of repeats,conv,6,V1_sparse_coarse,35.531,66.667,33.333,62.035
+mean of repeats,conv,6,V2_medium_cb,0.0,0.0,100.0,5.715
+mean of repeats,conv,6,V3_dense_full,0.0,0.0,100.0,5.17
+mean of repeats,conv,6,A1_no_phase_sep,35.531,66.667,33.333,66.02
+mean of repeats,conv,6,A2_no_batch_cont,0.321,16.667,83.333,8.75
+mean of repeats,conv,6,A3_no_queue_sim,35.531,66.667,33.333,63.14
+mean of repeats,conv,6,A4_sparse_profile,0.0,0.0,83.333,9.555
+Experiment 2,code,6,V0_analytical,9.717,33.333,33.333,60.705
+Experiment 2,code,6,V1_sparse_coarse,9.717,33.333,33.333,48.885
+Experiment 2,code,6,V2_medium_cb,0.194,0.0,66.667,8.52
+Experiment 2,code,6,V3_dense_full,0.194,0.0,66.667,8.54
+Experiment 2,code,6,A1_no_phase_sep,9.717,33.333,33.333,60.26
+Experiment 2,code,6,A2_no_batch_cont,0.194,0.0,66.667,9.07
+Experiment 2,code,6,A3_no_queue_sim,9.717,33.333,33.333,50.37
+Experiment 2,code,6,A4_sparse_profile,0.194,0.0,66.667,10.815
+Experiment 2,conv,6,V0_analytical,34.364,66.667,33.333,71.905
+Experiment 2,conv,6,V1_sparse_coarse,34.364,66.667,33.333,62.58
+Experiment 2,conv,6,V2_medium_cb,0.0,0.0,100.0,7.22
+Experiment 2,conv,6,V3_dense_full,0.0,0.0,100.0,6.71
+Experiment 2,conv,6,A1_no_phase_sep,34.364,66.667,33.333,66.435
+Experiment 2,conv,6,A2_no_batch_cont,0.221,16.667,83.333,9.07
+Experiment 2,conv,6,A3_no_queue_sim,34.364,66.667,33.333,63.665
+Experiment 2,conv,6,A4_sparse_profile,0.0,0.0,83.333,10.935

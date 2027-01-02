@@ -1,0 +1,104 @@
+{
+  "frozen_at_utc": "2026-12-28T20:25:40Z",
+  "part": "small",
+  "reps": 3,
+  "simulator_sha256": "52bafa27047f8ad91e6c20d72cc44a675411df4c4c39483d16c80ab89b1ffd36",
+  "tier": "A4_sparse_profile",
+  "seed": 2028,
+  "slo_limits_ms": {
+    "qwen05b": {
+      "tight": [
+        454.7,
+        26.16
+      ],
+      "medium": [
+        909.4,
+        52.33
+      ],
+      "loose": [
+        1818.9,
+        104.66
+      ]
+    },
+    "tinyllama1b": {
+      "tight": [
+        929.3,
+        54.62
+      ],
+      "medium": [
+        1858.6,
+        109.24
+      ],
+      "loose": [
+        3717.3,
+        218.48
+      ]
+    },
+    "qwen7b_awq": {
+      "tight": [
+        4135.6,
+        111.48
+      ],
+      "medium": [
+        8271.1,
+        222.96
+      ],
+      "loose": [
+        16542.3,
+        445.92
+      ]
+    }
+  },
+  "qps": {
+    "qwen05b": {
+      "conv": {
+        "half": 3.047,
+        "full": 6.093
+      },
+      "code": {
+        "half": 4.592,
+        "full": 9.183
+      },
+      "chat": {
+        "half": 3.493,
+        "full": 6.986
+      }
+    },
+    "tinyllama1b": {
+      "conv": {
+        "half": 1.567,
+        "full": 3.135
+      },
+      "code": {
+        "half": 2.289,
+        "full": 4.578
+      },
+      "chat": {
+        "half": 1.81,
+        "full": 3.62
+      }
+    },
+    "qwen7b_awq": {
+      "conv": {
+        "half": 0.448,
+        "full": 0.896
+      },
+      "code": {
+        "half": 0.558,
+        "full": 1.117
+      },
+      "chat": {
+        "half": 0.54,
+        "full": 1.08
+      }
+    }
+  },
+  "chat_pilot_mean_tokens": [
+    574.208,
+    104.077
+  ],
+  "chat_source": "https://raw.githubusercontent.com/HPMLL/BurstGPT/d895a53bb7b8ec137d0d2fe203b335835a78c10a/data/BurstGPT_1.csv",
+  "chat_source_sha256": "46fc9480ef0b748ecb2b51d512ff08c196b031782cbe6f78e28044d768e86d5a",
+  "chat_trace_sha256": "3ed3324c75e79af1a4edd860e67af7b6428d4a2de923dd834a9359ff228efa76",
+  "recommendations_sha256": "6a579ff1d392f8e7593d98d93f15e75553ca8f14929041781fed17f151ab74d7"
+}

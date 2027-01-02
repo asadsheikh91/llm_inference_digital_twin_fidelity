@@ -1,0 +1,16 @@
+[
+ "qwen7b_awq_r2_s16_b512_code_full",
+ "qwen7b_awq_r2_s64_b512_conv_half",
+ "qwen7b_awq_r2_s16_b2048_code_full",
+ "qwen7b_awq_r2_s64_b2048_code_full",
+ "qwen7b_awq_r2_s16_b2048_conv_full",
+ "qwen7b_awq_r2_s16_b512_code_half",
+ "qwen7b_awq_r2_s64_b512_code_full",
+ "qwen7b_awq_r2_s64_b512_code_half",
+ "qwen7b_awq_r2_s64_b2048_conv_full",
+ "qwen7b_awq_r2_s16_b2048_conv_half",
+ "qwen7b_awq_r2_s16_b2048_code_half",
+ "qwen7b_awq_r2_s64_b512_conv_full",
+ "qwen7b_awq_r2_s64_b2048_conv_half",
+ "qwen7b_awq_r2_s64_b2048_code_half"
+]

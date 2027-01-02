@@ -1,0 +1,2 @@
+# Keep the measurement files byte-identical on every system; several are checked by SHA-256.
+phase2_t4/** -text
