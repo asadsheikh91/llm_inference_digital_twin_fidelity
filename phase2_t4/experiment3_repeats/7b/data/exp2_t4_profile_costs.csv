@@ -1,0 +1,4 @@
+model_tag,n_points,grid_gpu_s,load_s,total_dense_gpu_s
+qwen05b,31,107.191,87.255,194.45
+qwen7b_awq,31,940.467,130.111,1070.58
+tinyllama1b,31,226.797,88.789,315.59

@@ -1,0 +1,19 @@
+model_tag,trace,qps,slo_tier,repeat 1,repeat 2,mean of repeats,Experiment 2
+qwen7b_awq,chat,0.54,loose,r1_s4_b512,r1_s4_b512,r1_s4_b512,
+qwen7b_awq,chat,0.54,medium,r1_s16_b512,r1_s16_b512,r1_s16_b512,
+qwen7b_awq,chat,0.54,tight,r2_s4_b512,r2_s4_b512,r2_s4_b512,
+qwen7b_awq,chat,1.08,loose,r1_s16_b512,r1_s16_b512,r1_s16_b512,
+qwen7b_awq,chat,1.08,medium,r1_s16_b512,r1_s16_b512,r1_s16_b512,
+qwen7b_awq,chat,1.08,tight,r2_s16_b512,r2_s16_b512,r2_s16_b512,
+qwen7b_awq,code,0.558,loose,r1_s4_b512,r1_s4_b512,r1_s4_b512,r1_s4_b512
+qwen7b_awq,code,0.558,medium,r2_s4_b512,r2_s4_b512,r2_s4_b512,r2_s4_b512
+qwen7b_awq,code,0.558,tight,r2_s64_b512,r2_s16_b512,r2_s4_b512,r2_s16_b512
+qwen7b_awq,code,1.117,loose,r1_s4_b512,r1_s4_b512,r1_s4_b512,r1_s4_b512
+qwen7b_awq,code,1.117,medium,r2_s4_b512,r2_s4_b512,r2_s4_b512,r2_s4_b512
+qwen7b_awq,code,1.117,tight,r2_s4_b512,r2_s4_b512,r2_s4_b512,r2_s4_b512
+qwen7b_awq,conv,0.448,loose,r1_s4_b512,r1_s4_b512,r1_s4_b512,r1_s4_b512
+qwen7b_awq,conv,0.448,medium,r1_s4_b512,r1_s4_b512,r1_s4_b512,r1_s4_b512
+qwen7b_awq,conv,0.448,tight,r1_s16_b512,r1_s16_b512,r1_s16_b512,r1_s16_b512
+qwen7b_awq,conv,0.896,loose,r1_s16_b512,r1_s16_b512,r1_s16_b512,r1_s16_b512
+qwen7b_awq,conv,0.896,medium,r2_s4_b512,r2_s4_b512,r2_s4_b512,r2_s4_b512
+qwen7b_awq,conv,0.896,tight,r2_s16_b512,r2_s16_b512,r2_s16_b512,r2_s16_b512

@@ -1,0 +1,223 @@
+== own variants reproduce the paper, and Vidur (C1)
+
+exp1: 36 scenarios
+                        mape    rho    top1    zero   miss        R       Rt
+variant                                                                    
+A1_no_phase_sep      70.301  0.199  22.222  22.222  2.778   77.435  103.331
+A2_no_batch_cont     19.353  0.939  44.444  44.444  2.778    3.745    4.339
+A3_no_queue_sim      78.805 -0.765   0.000   0.000  2.778  791.491  581.450
+A4_sparse_profile    24.981  0.939  47.222  47.222  2.778    5.099    5.622
+V0_analytical        82.568 -0.803   0.000   0.000  2.778  791.491  538.099
+V1_sparse_coarse     76.394 -0.803   0.000   0.000  2.778  791.491  538.099
+V2_medium_cb         13.910  0.962  50.000  50.000  2.778    4.808    5.229
+V3_dense_full        14.327  0.964  52.778  52.778  2.778    4.703    5.124
+Vidur_31pt           11.348  0.925  27.778  27.778  2.778    7.806    8.406
+Vidur_31pt_dispatch  17.402  0.898  27.778  27.778  0.000   10.562   11.103
+Vidur_31pt_linear    12.582  0.947  61.111  61.111  2.778    1.138    1.588
+Vidur_31pt_raw       25.575  0.878  55.556  55.556  2.778    4.558    5.105
+Vidur_4pt            24.555  0.943  50.000  50.000  2.778    5.089    5.612
+
+exp2: 36 scenarios
+                        mape    rho    top1    zero    miss       R      Rt
+variant                                                                   
+A1_no_phase_sep      55.227  0.044  33.333  33.333  55.556  16.466  12.590
+A2_no_batch_cont     15.198  0.836  75.000  77.778  13.889   0.662   0.484
+A3_no_queue_sim      53.212 -0.121  25.000  25.000  63.889  41.465  21.132
+A4_sparse_profile    16.220  0.869  77.778  86.111   5.556   0.081   0.059
+V0_analytical        58.544 -0.121  25.000  25.000  63.889  41.465  21.132
+V1_sparse_coarse     51.912 -0.121  25.000  25.000  63.889  41.465  21.132
+V2_medium_cb          8.245  0.884  80.556  86.111   5.556   0.090   0.054
+V3_dense_full        11.209  0.852  77.778  83.333   5.556   0.095   0.073
+Vidur_31pt           12.773  0.836  69.444  80.556   8.333   0.287   0.260
+Vidur_31pt_dispatch  20.713  0.725  52.778  72.222   5.556   0.356   0.331
+Vidur_31pt_linear    14.108  0.904  80.556  80.556  13.889   0.731   0.360
+Vidur_31pt_raw       23.774  0.684  50.000  55.556  38.889   2.017   1.978
+Vidur_4pt            15.323  0.890  80.556  86.111   5.556   0.081   0.059
+
+exp3: 54 scenarios
+                        mape    rho    top1    zero    miss       R      Rt
+variant                                                                   
+A1_no_phase_sep      56.836  0.132  29.630  29.630  62.963  15.863  11.279
+A2_no_batch_cont     14.739  0.823  77.778  79.630  18.519   1.219   0.850
+A3_no_queue_sim      57.367 -0.109  18.519  18.519  74.074  52.753  23.810
+A4_sparse_profile    14.186  0.867  81.481  88.889   7.407   0.143   0.089
+V0_analytical        62.226 -0.109  18.519  18.519  74.074  52.753  23.810
+V1_sparse_coarse     55.724 -0.109  18.519  18.519  74.074  52.753  23.810
+V2_medium_cb          8.020  0.888  87.037  88.889   7.407   0.144   0.081
+V3_dense_full         9.861  0.854  85.185  87.037   7.407   0.153   0.099
+Vidur_31pt           12.149  0.817  68.519  74.074  16.667   0.585   0.440
+Vidur_31pt_dispatch  15.294  0.778  57.407  72.222  11.111   0.522   0.387
+Vidur_31pt_linear    16.079  0.858  74.074  74.074  25.926   1.243   0.767
+Vidur_31pt_raw       23.715  0.704  61.111  62.963  37.037   2.594   2.319
+Vidur_4pt            13.573  0.881  87.037  88.889   7.407   0.143   0.089
+
+exp3_cc: 36 scenarios
+                        mape    rho    top1    zero    miss       R      Rt
+variant                                                                   
+A1_no_phase_sep      57.175 -0.022  27.778  27.778  61.111  19.170  14.167
+A2_no_batch_cont     14.264  0.817  80.556  80.556  16.667   1.064   0.774
+A3_no_queue_sim      55.175 -0.194  22.222  22.222  66.667  46.516  23.604
+A4_sparse_profile    13.335  0.863  86.111  88.889   8.333   0.185   0.115
+V0_analytical        60.351 -0.194  22.222  22.222  66.667  46.516  23.604
+V1_sparse_coarse     53.634 -0.194  22.222  22.222  66.667  46.516  23.604
+V2_medium_cb          8.342  0.875  88.889  88.889   8.333   0.187   0.104
+V3_dense_full        10.083  0.843  86.111  86.111   8.333   0.199   0.129
+Vidur_31pt           12.763  0.789  63.889  72.222  16.667   0.666   0.527
+Vidur_31pt_dispatch  17.527  0.752  55.556  69.444   8.333   0.644   0.520
+Vidur_31pt_linear    16.782  0.841  80.556  80.556  19.444   1.130   0.523
+Vidur_31pt_raw       25.090  0.637  55.556  58.333  41.667   2.940   2.666
+Vidur_4pt            12.921  0.883  88.889  88.889   8.333   0.185   0.115
+
+exp3_chat: 18 scenarios
+                        mape    rho    top1    zero    miss       R      Rt
+variant                                                                   
+A1_no_phase_sep      56.158  0.439  33.333  33.333  66.667   9.249   5.502
+A2_no_batch_cont     15.688  0.834  72.222  77.778  22.222   1.529   1.001
+A3_no_queue_sim      61.751  0.060  11.111  11.111  88.889  65.229  24.221
+A4_sparse_profile    15.888  0.873  72.222  88.889   5.556   0.059   0.037
+V0_analytical        65.978  0.060  11.111  11.111  88.889  65.229  24.221
+V1_sparse_coarse     59.904  0.060  11.111  11.111  88.889  65.229  24.221
+V2_medium_cb          7.375  0.914  83.333  88.889   5.556   0.059   0.037
+V3_dense_full         9.418  0.876  83.333  88.889   5.556   0.059   0.037
+Vidur_31pt           10.920  0.871  77.778  77.778  16.667   0.423   0.266
+Vidur_31pt_dispatch  10.829  0.830  61.111  77.778  16.667   0.280   0.123
+Vidur_31pt_linear    14.673  0.891  61.111  61.111  38.889   1.468   1.255
+Vidur_31pt_raw       20.966  0.837  72.222  72.222  27.778   1.902   1.624
+Vidur_4pt            14.876  0.879  83.333  88.889   5.556   0.059   0.037
+
+Vidur MAPE and regret per model, Experiment 2
+                      mape                              R                       
+model_tag         qwen05b qwen7b_awq tinyllama1b qwen05b qwen7b_awq tinyllama1b
+variant                                                                        
+A4_sparse_profile  11.453     10.877      26.332   0.143      0.097       0.004
+V3_dense_full      10.765      7.624      15.237   0.143      0.097       0.046
+Vidur_31pt         10.970     12.858      14.492   0.153      0.666       0.042
+Vidur_4pt          12.729      8.794      24.446   0.143      0.097       0.004
+
+regret per trace
+                         exp1              exp2            exp3                
+trace                   code      conv    code    conv    chat    code    conv
+variant                                                                       
+A1_no_phase_sep      118.165    36.704  15.909  17.022   9.249  18.711  19.630
+A2_no_batch_cont       0.232     7.258   0.068   1.256   1.529   0.028   2.101
+A3_no_queue_sim      438.591  1144.390  15.909  67.021  65.229  18.711  74.320
+A4_sparse_profile      1.072     9.127   0.068   0.095   0.059   0.028   0.343
+V0_analytical        438.591  1144.390  15.909  67.021  65.229  18.711  74.320
+V1_sparse_coarse     438.591  1144.390  15.909  67.021  65.229  18.711  74.320
+V2_medium_cb           0.442     9.174   0.068   0.113   0.059   0.028   0.345
+V3_dense_full          0.232     9.174   0.068   0.123   0.059   0.028   0.371
+Vidur_31pt             8.152     7.460   0.444   0.130   0.423   0.790   0.542
+Vidur_31pt_dispatch   10.900    10.224   0.558   0.154   0.280   0.942   0.345
+Vidur_31pt_linear      1.872     0.404   0.782   0.681   1.468   0.943   1.316
+Vidur_31pt_raw         4.019     5.097   1.791   2.244   1.902   2.444   3.435
+Vidur_4pt              1.072     9.106   0.068   0.095   0.059   0.028   0.343
+exp2 Vidur_31pt minus V3_dense_full {'diff': np.float64(0.1916), 'ci95': [-0.003, 0.572], 'ci90': [-0.001, 0.569], 'p_uncorrected': 0.5, 'worse': 3, 'better': 1, 'n': 36, 'workloads_nonzero': 3, 'equiv': False}
+exp2 Vidur_4pt minus V3_dense_full {'diff': np.float64(-0.0139), 'ci95': [-0.042, 0.0], 'ci90': [-0.042, 0.0], 'p_uncorrected': 1.0, 'worse': 0, 'better': 1, 'n': 36, 'workloads_nonzero': 1, 'equiv': True}
+exp2 Vidur_4pt minus Vidur_31pt {'diff': np.float64(-0.2055), 'ci95': [-0.593, 0.001], 'ci90': [-0.576, -0.002], 'p_uncorrected': 0.25, 'worse': 1, 'better': 4, 'n': 36, 'workloads_nonzero': 4, 'equiv': False}
+exp2 Vidur_31pt_linear minus V3_dense_full {'diff': np.float64(0.636), 'ci95': [-0.042, 1.606], 'ci90': [-0.042, 1.392], 'p_uncorrected': 0.5, 'worse': 3, 'better': 2, 'n': 36, 'workloads_nonzero': 4, 'equiv': False}
+exp2 Vidur_31pt_dispatch minus V3_dense_full {'diff': np.float64(0.2608), 'ci95': [0.035, 0.647], 'ci90': [0.046, 0.618], 'p_uncorrected': 0.03125, 'worse': 8, 'better': 2, 'n': 36, 'workloads_nonzero': 6, 'equiv': False}
+exp2 Vidur_31pt_raw minus V3_dense_full {'diff': np.float64(1.9218), 'ci95': [0.768, 3.189], 'ci90': [0.934, 2.977], 'p_uncorrected': 0.00781, 'worse': 12, 'better': 1, 'n': 36, 'workloads_nonzero': 9, 'equiv': False}
+exp2 Vidur_31pt minus V0_analytical {'diff': np.float64(-41.1783), 'ci95': [-72.705, -14.298], 'ci90': [-67.366, -17.303], 'p_uncorrected': 0.00049, 'worse': 1, 'better': 26, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+exp2 Vidur_4pt minus V0_analytical {'diff': np.float64(-41.3837), 'ci95': [-72.775, -14.516], 'ci90': [-67.524, -17.487], 'p_uncorrected': 0.00049, 'worse': 1, 'better': 26, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+exp3 Vidur_31pt minus V3_dense_full {'diff': np.float64(0.4325), 'ci95': [0.069, 0.985], 'ci90': [0.105, 0.887], 'p_uncorrected': 0.01562, 'worse': 8, 'better': 0, 'n': 54, 'workloads_nonzero': 7, 'equiv': False}
+exp3 Vidur_4pt minus V3_dense_full {'diff': np.float64(-0.0093), 'ci95': [-0.028, 0.0], 'ci90': [-0.028, 0.0], 'p_uncorrected': 1.0, 'worse': 0, 'better': 1, 'n': 54, 'workloads_nonzero': 1, 'equiv': True}
+exp3 Vidur_4pt minus Vidur_31pt {'diff': np.float64(-0.4418), 'ci95': [-0.994, -0.078], 'ci90': [-0.897, -0.111], 'p_uncorrected': 0.01562, 'worse': 0, 'better': 9, 'n': 54, 'workloads_nonzero': 7, 'equiv': False}
+exp3 Vidur_31pt_linear minus V3_dense_full {'diff': np.float64(1.09), 'ci95': [0.261, 2.06], 'ci90': [0.343, 1.899], 'p_uncorrected': 0.03516, 'worse': 11, 'better': 3, 'n': 54, 'workloads_nonzero': 9, 'equiv': False}
+exp3 Vidur_31pt_dispatch minus V3_dense_full {'diff': np.float64(0.3696), 'ci95': [-0.009, 0.926], 'ci90': [0.029, 0.831], 'p_uncorrected': 0.10742, 'worse': 11, 'better': 3, 'n': 54, 'workloads_nonzero': 10, 'equiv': False}
+exp3 Vidur_31pt_raw minus V3_dense_full {'diff': np.float64(2.441), 'ci95': [1.111, 3.914], 'ci90': [1.291, 3.666], 'p_uncorrected': 0.00195, 'worse': 17, 'better': 2, 'n': 54, 'workloads_nonzero': 12, 'equiv': False}
+exp3 Vidur_31pt minus V0_analytical {'diff': np.float64(-52.1683), 'ci95': [-80.819, -26.329], 'ci90': [-76.268, -30.137], 'p_uncorrected': 1e-05, 'worse': 1, 'better': 41, 'n': 54, 'workloads_nonzero': 18, 'equiv': False}
+exp3 Vidur_4pt minus V0_analytical {'diff': np.float64(-52.6101), 'ci95': [-81.371, -26.754], 'ci90': [-76.742, -30.444], 'p_uncorrected': 1e-05, 'worse': 1, 'better': 42, 'n': 54, 'workloads_nonzero': 18, 'equiv': False}
+exp3_cc Vidur_31pt minus V3_dense_full {'diff': np.float64(0.4666), 'ci95': [0.015, 1.265], 'ci90': [0.022, 1.156], 'p_uncorrected': 0.0625, 'worse': 6, 'better': 0, 'n': 36, 'workloads_nonzero': 5, 'equiv': False}
+exp3_cc Vidur_4pt minus V3_dense_full {'diff': np.float64(-0.0139), 'ci95': [-0.042, 0.0], 'ci90': [-0.042, 0.0], 'p_uncorrected': 1.0, 'worse': 0, 'better': 1, 'n': 36, 'workloads_nonzero': 1, 'equiv': True}
+exp3_cc Vidur_4pt minus Vidur_31pt {'diff': np.float64(-0.4805), 'ci95': [-1.265, -0.024], 'ci90': [-1.18, -0.036], 'p_uncorrected': 0.0625, 'worse': 0, 'better': 7, 'n': 36, 'workloads_nonzero': 5, 'equiv': False}
+exp3_cc Vidur_31pt_linear minus V3_dense_full {'diff': np.float64(0.9304), 'ci95': [-0.024, 2.218], 'ci90': [0.034, 1.901], 'p_uncorrected': 0.25, 'worse': 5, 'better': 2, 'n': 36, 'workloads_nonzero': 5, 'equiv': False}
+exp3_cc Vidur_31pt_dispatch minus V3_dense_full {'diff': np.float64(0.4442), 'ci95': [-0.109, 1.272], 'ci90': [-0.057, 1.159], 'p_uncorrected': 0.26562, 'worse': 9, 'better': 2, 'n': 36, 'workloads_nonzero': 7, 'equiv': False}
+exp3_cc Vidur_31pt_raw minus V3_dense_full {'diff': np.float64(2.7403), 'ci95': [1.098, 4.578], 'ci90': [1.324, 4.274], 'p_uncorrected': 0.00781, 'worse': 13, 'better': 1, 'n': 36, 'workloads_nonzero': 9, 'equiv': False}
+exp3_cc Vidur_31pt minus V0_analytical {'diff': np.float64(-45.8495), 'ci95': [-80.122, -16.685], 'ci90': [-74.36, -20.021], 'p_uncorrected': 0.00049, 'worse': 1, 'better': 26, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+exp3_cc Vidur_4pt minus V0_analytical {'diff': np.float64(-46.3301), 'ci95': [-80.54, -17.246], 'ci90': [-74.679, -20.49], 'p_uncorrected': 0.00049, 'worse': 1, 'better': 27, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+exp3_chat Vidur_31pt minus V3_dense_full {'diff': np.float64(0.3642), 'ci95': [0.0, 0.77], 'ci90': [0.0, 0.728], 'p_uncorrected': 0.5, 'worse': 2, 'better': 0, 'n': 18, 'workloads_nonzero': 2, 'equiv': False}
+exp3_chat Vidur_4pt minus V3_dense_full {'diff': np.float64(0.0), 'ci95': [0.0, 0.0], 'ci90': [0.0, 0.0], 'p_uncorrected': 1.0, 'worse': 0, 'better': 0, 'n': 18, 'workloads_nonzero': 0, 'equiv': True}
+exp3_chat Vidur_4pt minus Vidur_31pt {'diff': np.float64(-0.3642), 'ci95': [-0.77, 0.0], 'ci90': [-0.728, 0.0], 'p_uncorrected': 0.5, 'worse': 0, 'better': 2, 'n': 18, 'workloads_nonzero': 2, 'equiv': False}
+exp3_chat Vidur_31pt_linear minus V3_dense_full {'diff': np.float64(1.4091), 'ci95': [0.006, 2.898], 'ci90': [0.062, 2.809], 'p_uncorrected': 0.25, 'worse': 6, 'better': 1, 'n': 18, 'workloads_nonzero': 4, 'equiv': False}
+exp3_chat Vidur_31pt_dispatch minus V3_dense_full {'diff': np.float64(0.2203), 'ci95': [-0.012, 0.489], 'ci90': [-0.006, 0.452], 'p_uncorrected': 0.5, 'worse': 2, 'better': 1, 'n': 18, 'workloads_nonzero': 3, 'equiv': False}
+exp3_chat Vidur_31pt_raw minus V3_dense_full {'diff': np.float64(1.8424), 'ci95': [-0.056, 4.322], 'ci90': [-0.028, 3.74], 'p_uncorrected': 0.5, 'worse': 4, 'better': 1, 'n': 18, 'workloads_nonzero': 3, 'equiv': False}
+exp3_chat Vidur_31pt minus V0_analytical {'diff': np.float64(-64.8058), 'ci95': [-113.398, -17.314], 'ci90': [-107.097, -23.762], 'p_uncorrected': 0.03125, 'worse': 0, 'better': 15, 'n': 18, 'workloads_nonzero': 6, 'equiv': False}
+exp3_chat Vidur_4pt minus V0_analytical {'diff': np.float64(-65.17), 'ci95': [-114.209, -17.314], 'ci90': [-107.784, -23.762], 'p_uncorrected': 0.03125, 'worse': 0, 'better': 15, 'n': 18, 'workloads_nonzero': 6, 'equiv': False}
+exp1 Vidur_31pt minus V3_dense_full {'diff': np.float64(3.1026), 'ci95': [-1.054, 7.491], 'ci90': [-0.437, 6.754], 'p_uncorrected': 0.17383, 'worse': 16, 'better': 5, 'n': 36, 'workloads_nonzero': 10, 'equiv': False}
+exp1 Vidur_4pt minus V3_dense_full {'diff': np.float64(0.386), 'ci95': [-0.067, 1.023], 'ci90': [-0.034, 0.876], 'p_uncorrected': 0.5, 'worse': 3, 'better': 1, 'n': 36, 'workloads_nonzero': 3, 'equiv': False}
+exp1 Vidur_4pt minus Vidur_31pt {'diff': np.float64(-2.7166), 'ci95': [-7.185, 1.45], 'ci90': [-6.432, 0.817], 'p_uncorrected': 0.25195, 'worse': 6, 'better': 15, 'n': 36, 'workloads_nonzero': 10, 'equiv': False}
+exp1 Vidur_31pt_linear minus V3_dense_full {'diff': np.float64(-3.5648), 'ci95': [-10.428, 1.578], 'ci90': [-9.001, 0.944], 'p_uncorrected': 0.5, 'worse': 3, 'better': 5, 'n': 36, 'workloads_nonzero': 5, 'equiv': False}
+exp1 Vidur_31pt_dispatch minus V3_dense_full {'diff': np.float64(5.8589), 'ci95': [0.67, 10.871], 'ci90': [1.57, 10.072], 'p_uncorrected': 0.04785, 'worse': 20, 'better': 6, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+exp1 Vidur_31pt_raw minus V3_dense_full {'diff': np.float64(-0.1452), 'ci95': [-5.105, 3.361], 'ci90': [-4.248, 2.961], 'p_uncorrected': 0.97266, 'worse': 7, 'better': 6, 'n': 36, 'workloads_nonzero': 10, 'equiv': False}
+exp1 Vidur_31pt minus V0_analytical {'diff': np.float64(-783.685), 'ci95': [-1065.754, -508.477], 'ci90': [-1022.967, -551.215], 'p_uncorrected': 0.00049, 'worse': 0, 'better': 36, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+exp1 Vidur_4pt minus V0_analytical {'diff': np.float64(-786.4015), 'ci95': [-1066.793, -512.518], 'ci90': [-1024.133, -555.029], 'p_uncorrected': 0.00049, 'worse': 0, 'better': 36, 'n': 36, 'workloads_nonzero': 12, 'equiv': False}
+
+exp2: scenarios where Vidur_31pt and V3 differ in regret
+                                      oracle         Vidur           V3  R_vidur   R_V3
+model_tag   trace qps   tier                                                          
+qwen05b     conv  6.093 loose   r1_s64_b512  r1_s16_b2048  r1_s16_b512    0.395  0.270
+qwen7b_awq  code  1.117 medium   r2_s4_b512   r2_s4_b2048   r2_s4_b512    1.529  0.000
+                        tight    r2_s4_b512   r2_s4_b2048   r2_s4_b512    5.294  0.000
+tinyllama1b code  4.578 tight   r2_s4_b2048   r2_s4_b2048   r2_s4_b512    0.000  0.052
+
+exp2: scenarios where Vidur_4pt and V3 differ in regret
+                                      oracle        Vidur           V3  R_vidur  R_V3
+model_tag   trace qps   tier                                                        
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512      0.0   0.5
+
+exp3: scenarios where Vidur_31pt and V3 differ in regret
+                                      oracle         Vidur           V3  R_vidur  R_V3
+model_tag   trace qps   tier                                                         
+qwen05b     chat  6.986 medium  r1_s64_b512  r1_s16_b2048  r1_s64_b512    3.652  0.00
+            conv  6.093 loose   r1_s64_b512  r1_s16_b2048  r1_s16_b512    3.071  2.78
+qwen7b_awq  code  1.117 medium   r2_s4_b512   r2_s4_b2048   r2_s4_b512    3.752  0.00
+                        tight    r2_s4_b512   r2_s4_b2048   r2_s4_b512    9.702  0.00
+tinyllama1b chat  3.620 medium  r1_s64_b512  r1_s16_b2048  r1_s64_b512    2.905  0.00
+            code  4.578 tight    r2_s4_b512   r2_s4_b2048   r2_s4_b512    0.259  0.00
+            conv  1.567 loose   r1_s16_b512    r1_s4_b512  r1_s16_b512    2.591  0.00
+                  3.135 loose   r1_s64_b512  r1_s16_b2048  r1_s64_b512    0.204  0.00
+
+exp3: scenarios where Vidur_4pt and V3 differ in regret
+                                      oracle        Vidur           V3  R_vidur  R_V3
+model_tag   trace qps   tier                                                        
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512      0.0   0.5
+
+== Vidur: spread over the random seeds of its predictor
+Vidur_31pt exp2 {1: {'R': np.float64(0.309), 'MAPE': np.float64(12.9), 'worse': 4, 'better': 1}, 2: {'R': np.float64(0.287), 'MAPE': np.float64(12.8), 'worse': 3, 'better': 1}, 3: {'R': np.float64(0.287), 'MAPE': np.float64(12.9), 'worse': 3, 'better': 1}, 4: {'R': np.float64(0.287), 'MAPE': np.float64(12.8), 'worse': 3, 'better': 1}, 42: {'R': np.float64(0.287), 'MAPE': np.float64(12.8), 'worse': 3, 'better': 1}}
+Vidur_31pt exp3 {1: {'R': np.float64(0.548), 'MAPE': np.float64(12.1), 'worse': 8, 'better': 0}, 2: {'R': np.float64(0.585), 'MAPE': np.float64(12.1), 'worse': 8, 'better': 0}, 3: {'R': np.float64(0.563), 'MAPE': np.float64(12.1), 'worse': 8, 'better': 0}, 4: {'R': np.float64(0.563), 'MAPE': np.float64(12.1), 'worse': 8, 'better': 0}, 42: {'R': np.float64(0.585), 'MAPE': np.float64(12.1), 'worse': 8, 'better': 0}}
+Vidur_31pt exp1 {1: {'R': np.float64(8.058), 'MAPE': np.float64(11.3), 'worse': 16, 'better': 5}, 2: {'R': np.float64(8.058), 'MAPE': np.float64(11.5), 'worse': 16, 'better': 5}, 3: {'R': np.float64(8.058), 'MAPE': np.float64(11.4), 'worse': 16, 'better': 5}, 4: {'R': np.float64(8.058), 'MAPE': np.float64(11.4), 'worse': 16, 'better': 5}, 42: {'R': np.float64(7.806), 'MAPE': np.float64(11.3), 'worse': 16, 'better': 5}}
+Vidur_4pt exp2 {1: {'R': np.float64(0.081), 'MAPE': np.float64(15.3), 'worse': 0, 'better': 1}, 2: {'R': np.float64(0.081), 'MAPE': np.float64(15.4), 'worse': 0, 'better': 1}, 3: {'R': np.float64(0.081), 'MAPE': np.float64(15.3), 'worse': 0, 'better': 1}, 4: {'R': np.float64(0.081), 'MAPE': np.float64(15.4), 'worse': 0, 'better': 1}, 42: {'R': np.float64(0.081), 'MAPE': np.float64(15.3), 'worse': 0, 'better': 1}}
+Vidur_4pt exp3 {1: {'R': np.float64(0.143), 'MAPE': np.float64(13.5), 'worse': 0, 'better': 1}, 2: {'R': np.float64(0.143), 'MAPE': np.float64(13.6), 'worse': 0, 'better': 1}, 3: {'R': np.float64(0.143), 'MAPE': np.float64(13.6), 'worse': 0, 'better': 1}, 4: {'R': np.float64(0.143), 'MAPE': np.float64(13.7), 'worse': 0, 'better': 1}, 42: {'R': np.float64(0.143), 'MAPE': np.float64(13.6), 'worse': 0, 'better': 1}}
+Vidur_4pt exp1 {1: {'R': np.float64(5.089), 'MAPE': np.float64(24.6), 'worse': 3, 'better': 1}, 2: {'R': np.float64(5.079), 'MAPE': np.float64(24.6), 'worse': 3, 'better': 1}, 3: {'R': np.float64(5.089), 'MAPE': np.float64(24.5), 'worse': 3, 'better': 1}, 4: {'R': np.float64(5.089), 'MAPE': np.float64(24.6), 'worse': 3, 'better': 1}, 42: {'R': np.float64(5.089), 'MAPE': np.float64(24.6), 'worse': 3, 'better': 1}}
+
+== C3 disagreement bounds (Clopper-Pearson, one-sided 95% upper limit on the share of workloads or scenarios)
+exp2 A4_sparse_profile scenarios: equal 35, better 1, worse 0 of 36; same config 34 | workloads worse 0/12 upper 0.221; workloads different 1/12 upper 0.339 | scenario-level upper worse 0.080, different 0.125
+exp2 V2_medium_cb scenarios: equal 34, better 1, worse 1 of 36; same config 34 | workloads worse 1/12 upper 0.339; workloads different 2/12 upper 0.438 | scenario-level upper worse 0.125, different 0.165
+exp3 A4_sparse_profile scenarios: equal 53, better 1, worse 0 of 54; same config 50 | workloads worse 0/18 upper 0.153; workloads different 1/18 upper 0.238 | scenario-level upper worse 0.054, different 0.085
+exp3 V2_medium_cb scenarios: equal 52, better 1, worse 1 of 54; same config 51 | workloads worse 1/18 upper 0.238; workloads different 2/18 upper 0.310 | scenario-level upper worse 0.085, different 0.112
+exp1 A4_sparse_profile scenarios: equal 31, better 1, worse 4 of 36; same config 31 | workloads worse 3/12 upper 0.527; workloads different 3/12 upper 0.527 | scenario-level upper worse 0.236, different 0.270
+exp1 V2_medium_cb scenarios: equal 35, better 0, worse 1 of 36; same config 35 | workloads worse 1/12 upper 0.339; workloads different 1/12 upper 0.339 | scenario-level upper worse 0.125, different 0.125
+
+== C6 A2 minus V3, Experiment 3: per-workload means
+R {('qwen7b_awq', 'chat', 1.08): -0.167, ('tinyllama1b', 'conv', 3.135): -0.145, ('qwen7b_awq', 'conv', 0.896): 0.643, ('tinyllama1b', 'chat', 3.62): 0.839, ('qwen05b', 'chat', 6.986): 8.149, ('qwen05b', 'conv', 6.093): 9.882}
+  nonzero 6 positive 4 raw permutation p 0.125 smallest possible p with this many nonzero 0.03125 bootstrap skew 0.56 top-2 share of sum 0.939 share of resamples without the top 2 0.12
+Rt {('tinyllama1b', 'conv', 3.135): -0.083, ('qwen7b_awq', 'conv', 0.896): 0.129, ('qwen05b', 'code', 9.183): 0.139, ('qwen7b_awq', 'code', 0.558): 0.164, ('qwen7b_awq', 'chat', 1.08): 0.247, ('tinyllama1b', 'chat', 3.62): 0.452, ('qwen05b', 'chat', 6.986): 5.085, ('qwen05b', 'conv', 6.093): 7.387}
+  nonzero 8 positive 7 raw permutation p 0.015625 smallest possible p with this many nonzero 0.0078125 bootstrap skew 0.59 top-2 share of sum 0.923 share of resamples without the top 2 0.12
+
+== C4 same requests, Experiment 3 against Experiment 2
+median change in TPOT of the same request, %: {'qwen05b': 2.9, 'qwen7b_awq': 0.7, 'tinyllama1b': 4.5} | share of runs slower {'qwen05b': 0.896, 'qwen7b_awq': 0.688, 'tinyllama1b': 0.938}
+  by rep {('qwen05b', 1): 2.3, ('qwen05b', 2): 3.1, ('qwen05b', 3): 3.0, ('qwen7b_awq', 1): 0.6, ('qwen7b_awq', 2): 0.8, ('tinyllama1b', 1): 4.1, ('tinyllama1b', 2): 4.7, ('tinyllama1b', 3): 5.0}
+  by s {('qwen05b', 4): 2.3, ('qwen05b', 16): 3.4, ('qwen05b', 64): 2.7, ('qwen7b_awq', 4): 0.8, ('qwen7b_awq', 16): 0.8, ('qwen7b_awq', 64): 0.4, ('tinyllama1b', 4): 4.1, ('tinyllama1b', 16): 5.6, ('tinyllama1b', 64): 5.0}
+  by ['trace', 'load'] {('qwen05b', 'code', 'full'): 3.0, ('qwen05b', 'code', 'half'): 3.5, ('qwen05b', 'conv', 'full'): 4.2, ('qwen05b', 'conv', 'half'): 0.9, ('qwen7b_awq', 'code', 'full'): 0.8, ('qwen7b_awq', 'code', 'half'): 0.6, ('qwen7b_awq', 'conv', 'full'): 1.0, ('qwen7b_awq', 'conv', 'half'): 0.6, ('tinyllama1b', 'code', 'full'): 4.7, ('tinyllama1b', 'code', 'half'): 5.7, ('tinyllama1b', 'conv', 'full'): 3.6, ('tinyllama1b', 'conv', 'half'): 3.4}
+A4 regret change / 36: 0.104 largest two: {('qwen05b', 'conv', 3.047, 'loose'): 1.752, ('qwen05b', 'conv', 6.093, 'loose'): 2.51} sum/36 0.1184
+mean A4 regret without these two: Exp3 0.0206 Exp2 0.0358
+  V3 without these two: Exp3 0.0353 Exp2 0.0505
+packages per session {'Exp 1': 993, 'Exp 2 session 1': 993, 'Exp 2 session 2': 993, 'Exp 3 7B': 993, 'Exp 3 small': 993} | differing: {'sse-starlette': ['4.0.1', '4.0.2', '4.0.2', '5.0.0', '5.0.0']}
+same in all sessions: {'vllm': '0.34.0', 'torch': '2.14.0', 'transformers': '5.20.2', 'triton': '3.8.0', 'nvidia-cuda-runtime': '13.0.96', 'nvidia-cudnn-cu13': '9.24.0.43', 'nvidia-cublas': '13.1.1.3'}
+distinct GPU ids 10 of 10
+simulated P99 TTFT of qwen05b conv full r1_s16_b512 when every step is slower: {1: (1585.8, '+0.0%'), 1.03: (1763.1, '+11.2%'), 1.05: (1876.3, '+18.3%'), 1.1: (2209.8, '+39.4%')}
+
+== C7 overload: A4 against V3
+{('tinyllama1b', 'code', 6.0, 'medium'): 6.622, ('tinyllama1b', 'code', 14.0, 'loose'): 8.486, ('tinyllama1b', 'conv', 6.0, 'loose'): 0.37, ('tinyllama1b', 'conv', 6.0, 'medium'): 0.525, ('tinyllama1b', 'conv', 6.0, 'tight'): -1.736}
+mean extra regret 0.3963 extra loss $/h 0.277 minutes 6.1 using Exp 2 saving 6.06
+{'diff': np.float64(0.3963), 'ci95': [-0.047, 1.023], 'ci90': [-0.023, 0.891], 'p_uncorrected': 0.5, 'worse': 4, 'better': 1, 'n': 36, 'workloads_nonzero': 3, 'equiv': False} minutes at upper 95% 2.36

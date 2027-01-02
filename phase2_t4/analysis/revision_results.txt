@@ -1,0 +1,243 @@
+
+================ E2 experiment2_reachable
+
+-- summary (R, tie-averaged R, miss%, top1%, MAPE%, grid s, code R, code Rt)
+                        R      Rt    miss    top1    mape     grid  R_conv  Rt_conv  R_code  Rt_code       xR      xRt
+variant                                                                                                               
+6pt_ctx             0.090   0.054   5.556  80.556  10.308  155.226   0.113    0.044   0.068    0.064    0.949    0.740
+A1_no_phase_sep    16.466  12.590  55.556  33.333  55.227  424.820  17.022    9.178  15.909   16.001  172.721  172.777
+A2_no_batch_cont    0.662   0.484  13.889  75.000  15.198  424.820   1.256    0.859   0.068    0.109    6.944    6.646
+A3_no_queue_sim    41.465  21.132  63.889  25.000  53.212  424.820  67.021   26.262  15.909   16.001  434.953  290.002
+A4_sparse_profile   0.081   0.059   5.556  77.778  16.220  136.800   0.095    0.054   0.068    0.064    0.854    0.809
+V0_analytical      41.465  21.132  63.889  25.000  58.544    0.000  67.021   26.262  15.909   16.001  434.953  290.002
+V1_sparse_coarse   41.465  21.132  63.889  25.000  51.912  136.800  67.021   26.262  15.909   16.001  434.953  290.002
+V2_medium_cb        0.090   0.054   5.556  80.556   8.245  203.567   0.113    0.044   0.068    0.064    0.949    0.740
+V3_dense_full       0.095   0.073   5.556  77.778  11.209  424.820   0.123    0.082   0.068    0.064    1.000    1.000
+dense_noctx         0.081   0.059   5.556  83.333  10.915  424.818   0.095    0.054   0.068    0.064    0.854    0.809
+
+-- R minus V3, scope=all; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                     diff      lo      hi    lo90    hi90      p worse better  nz   n   maxabs  equiv   holm
+V0_analytical     41.3698 14.5161 72.7337 17.4865 67.4828 0.0005    26      1  12  12 284.2829  False 0.0034
+V1_sparse_coarse  41.3698 14.5161 72.7337 17.4865 67.4828 0.0005    26      1  12  12 284.2829  False 0.0034
+V2_medium_cb      -0.0049 -0.0417  0.0269 -0.0327  0.0180 1.0000     1      1   2  12   0.5000   True 1.0000
+A1_no_phase_sep   16.3706  6.4657 28.4512  7.7141 26.3698 0.0005    22      1  12  12 121.7766  False 0.0034
+A2_no_batch_cont   0.5667 -0.0278  1.6679 -0.0139  1.6311 0.5000     3      1   3  12  10.5411  False 1.0000
+A3_no_queue_sim   41.3698 14.5161 72.7337 17.4865 67.4828 0.0005    26      1  12  12 284.2829  False 0.0034
+A4_sparse_profile -0.0139 -0.0417  0.0000 -0.0417  0.0000 1.0000     0      1   1  12   0.5000   True 1.0000
+dense_noctx       -0.0139 -0.0417  0.0000 -0.0417  0.0000 1.0000     0      1   1  12   0.5000   True    NaN
+6pt_ctx           -0.0049 -0.0417  0.0269 -0.0327  0.0180 1.0000     1      1   2  12   0.5000   True    NaN
+
+-- Rt minus V3, scope=all; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                     diff      lo      hi    lo90    hi90      p worse better  nz   n   maxabs  equiv   holm
+V0_analytical     21.0588 10.4513 32.4969 12.0991 30.5566 0.0005    28      0  12  12 108.4795  False 0.0034
+V1_sparse_coarse  21.0588 10.4513 32.4969 12.0991 30.5566 0.0005    28      0  12  12 108.4795  False 0.0034
+V2_medium_cb      -0.0189 -0.0480  0.0000 -0.0429  0.0000 0.5000     0      2   2  12   0.5000   True 1.0000
+A1_no_phase_sep   12.5169  5.5978 20.1277  6.5299 18.9774 0.0005    24      0  12  12  71.5435  False 0.0034
+A2_no_batch_cont   0.4114 -0.0174  1.2158 -0.0087  1.1909 0.3125     5      1   5  12   9.0316  False 0.9375
+A3_no_queue_sim   21.0588 10.4513 32.4969 12.0991 30.5566 0.0005    28      0  12  12 108.4795  False 0.0034
+A4_sparse_profile -0.0139 -0.0417  0.0000 -0.0417  0.0000 1.0000     0      1   1  12   0.5000   True 1.0000
+dense_noctx       -0.0139 -0.0417  0.0000 -0.0417  0.0000 1.0000     0      1   1  12   0.5000   True    NaN
+6pt_ctx           -0.0189 -0.0480  0.0000 -0.0429  0.0000 0.5000     0      2   2  12   0.5000   True    NaN
+
+-- R minus V3, scope=code; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                     diff     lo      hi   lo90    hi90      p worse better nz  n  maxabs  equiv   holm
+V0_analytical     15.8419 3.7762 28.8952 5.3873 26.9202 0.0312    12      1  6  6 76.2937  False 0.2188
+V1_sparse_coarse  15.8419 3.7762 28.8952 5.3873 26.9202 0.0312    12      1  6  6 76.2937  False 0.2188
+V2_medium_cb       0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True 1.0000
+A1_no_phase_sep   15.8419 3.7762 28.8952 5.3873 26.9202 0.0312    12      1  6  6 76.2937  False 0.2188
+A2_no_batch_cont   0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True 1.0000
+A3_no_queue_sim   15.8419 3.7762 28.8952 5.3873 26.9202 0.0312    12      1  6  6 76.2937  False 0.2188
+A4_sparse_profile  0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True 1.0000
+dense_noctx        0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True    NaN
+6pt_ctx            0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True    NaN
+
+-- Rt minus V3, scope=code; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                     diff     lo      hi   lo90    hi90      p worse better nz  n  maxabs  equiv   holm
+V0_analytical     15.9375 6.4411 26.4578 7.6703 24.5828 0.0312    14      0  6  6 71.5435  False 0.2188
+V1_sparse_coarse  15.9375 6.4411 26.4578 7.6703 24.5828 0.0312    14      0  6  6 71.5435  False 0.2188
+V2_medium_cb       0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True 1.0000
+A1_no_phase_sep   15.9375 6.4411 26.4578 7.6703 24.5828 0.0312    14      0  6  6 71.5435  False 0.2188
+A2_no_batch_cont   0.0455 0.0000  0.1217 0.0000  0.1144 0.5000     2      0  2  6  0.6862  False 1.0000
+A3_no_queue_sim   15.9375 6.4411 26.4578 7.6703 24.5828 0.0312    14      0  6  6 71.5435  False 0.2188
+A4_sparse_profile  0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True 1.0000
+dense_noctx        0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True    NaN
+6pt_ctx            0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6  0.0000   True    NaN
+A4 minus A2, R: {'diff': -0.5805, 'lo': -1.6679, 'hi': 0.0, 'lo90': -1.6311, 'hi90': 0.0, 'p': 0.5, 'worse': 0.0, 'better': 3.0, 'nz': 2.0, 'n': 12.0, 'maxabs': 10.5411, 'equiv': 0.0}
+A4 minus dense_noctx, R: {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'p': 1.0, 'worse': 0.0, 'better': 0.0, 'nz': 0.0, 'n': 12.0, 'maxabs': 0.0, 'equiv': 1.0}
+
+-- scenarios where A2_no_batch_cont differs from V3
+                                     oracle         pick       pickV3       R  R_V3
+model       trace qps   tier                                                       
+qwen05b     conv  6.093 medium  r1_s64_b512  r1_s16_b512  r1_s64_b512  10.541   0.0
+                        tight   r2_s16_b512  r1_s64_b512  r2_s16_b512   9.032   0.0
+qwen7b_awq  conv  0.896 tight   r2_s16_b512  r2_s4_b2048  r2_s16_b512   1.327   0.0
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512   0.000   0.5
+
+-- scenarios where A4_sparse_profile differs from V3
+                                     oracle         pick       pickV3    R  R_V3
+model       trace qps   tier                                                    
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512  0.0   0.5
+
+-- scenarios where V2_medium_cb differs from V3
+                                     oracle         pick       pickV3      R   R_V3
+model       trace qps   tier                                                       
+qwen05b     conv  3.047 loose   r1_s16_b512  r1_s4_b2048   r1_s4_b512  1.769  1.446
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512  0.000  0.500
+
+-- scenarios where dense_noctx differs from V3
+                                     oracle         pick       pickV3    R  R_V3
+model       trace qps   tier                                                    
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512  0.0   0.5
+
+-- scenarios where 6pt_ctx differs from V3
+                                     oracle         pick       pickV3      R   R_V3
+model       trace qps   tier                                                       
+qwen05b     conv  3.047 loose   r1_s16_b512  r1_s4_b2048   r1_s4_b512  1.769  1.446
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512  0.000  0.500
+
+noise check, no noise: [ 0.0814  0.0904  0.0953  0.662  16.4659 41.4652  1.      0.    ]
+request resampling block=1: median (p90) half-width of 95% interval on P99, % : ttft 10.8 (19.4), tpot 14.4 (30.9)
+
+[request bootstrap, block 1] {"A4_sparse_profile": {"mean": 0.134, "ci": [0.042, 0.122, 0.286]}, "V2_medium_cb": {"mean": 0.144, "ci": [0.054, 0.133, 0.295]}, "V3_dense_full": {"mean": 0.136, "ci": [0.056, 0.118, 0.272]}, "A2_no_batch_cont": {"mean": 0.726, "ci": [0.514, 0.697, 1.0]}, "A1_no_phase_sep": {"mean": 16.25, "ci": [15.173, 16.292, 17.034]}, "A3_no_queue_sim": {"mean": 41.049, "ci": [39.576, 41.165, 42.073]}, "A4_minus_V3": {"mean": -0.0021, "ci": [-0.014, -0.014, 0.044], "p_within_eps": 1.0, "p_A4_worse": 0.2805}, "V2_minus_V3": [-0.006, -0.003, 0.055], "A2_minus_V3": [0.437, 0.562, 0.784], "A1_min": 13.734762099555665, "A3_min": 36.58577599013005, "oracle_same": 0.895, "oracle_self_regret": 0.0738}
+request resampling block=10: median (p90) half-width of 95% interval on P99, % : ttft 14.2 (26.8), tpot 16.3 (33.6)
+
+[request bootstrap, block 10] {"A4_sparse_profile": {"mean": 0.129, "ci": [0.018, 0.112, 0.307]}, "V2_medium_cb": {"mean": 0.137, "ci": [0.018, 0.12, 0.316]}, "V3_dense_full": {"mean": 0.132, "ci": [0.032, 0.112, 0.297]}, "A2_no_batch_cont": {"mean": 0.668, "ci": [0.239, 0.679, 1.031]}, "A1_no_phase_sep": {"mean": 15.591, "ci": [11.453, 16.119, 17.276]}, "A3_no_queue_sim": {"mean": 39.506, "ci": [29.915, 41.022, 42.295]}, "A4_minus_V3": {"mean": -0.0028, "ci": [-0.014, -0.014, 0.044], "p_within_eps": 1.0, "p_A4_worse": 0.267}, "V2_minus_V3": [-0.014, -0.005, 0.054], "A2_minus_V3": [0.177, 0.554, 0.793], "A1_min": 7.344801169779597, "A3_min": 20.510934811936156, "oracle_same": 0.871, "oracle_self_regret": 0.0758}
+
+[independent run noise sd=0.05] {"A4_sparse_profile": {"mean": 0.103, "ci": [0.047, 0.1, 0.179]}, "V2_medium_cb": {"mean": 0.113, "ci": [0.055, 0.109, 0.187]}, "V3_dense_full": {"mean": 0.117, "ci": [0.06, 0.113, 0.193]}, "A2_no_batch_cont": {"mean": 0.684, "ci": [0.57, 0.682, 0.813]}, "A1_no_phase_sep": {"mean": 16.528, "ci": [15.618, 16.515, 17.458]}, "A3_no_queue_sim": {"mean": 41.542, "ci": [39.598, 41.541, 43.787]}, "A4_minus_V3": {"mean": -0.0139, "ci": [-0.014, -0.014, -0.014], "p_within_eps": 1.0, "p_A4_worse": 0.0}, "V2_minus_V3": [-0.051, -0.004, 0.04], "A2_minus_V3": [0.482, 0.568, 0.655], "A1_min": 15.09089217052988, "A3_min": 37.39956932535844, "oracle_same": 0.946, "oracle_self_regret": 0.0213}
+
+[independent run noise sd=0.1] {"A4_sparse_profile": {"mean": 0.159, "ci": [0.051, 0.154, 0.303]}, "V2_medium_cb": {"mean": 0.166, "ci": [0.053, 0.161, 0.313]}, "V3_dense_full": {"mean": 0.172, "ci": [0.063, 0.167, 0.316]}, "A2_no_batch_cont": {"mean": 0.748, "ci": [0.54, 0.74, 1.003]}, "A1_no_phase_sep": {"mean": 16.69, "ci": [14.887, 16.66, 18.555]}, "A3_no_queue_sim": {"mean": 41.84, "ci": [37.743, 41.809, 46.183]}, "A4_minus_V3": {"mean": -0.0126, "ci": [-0.014, -0.014, 0.004], "p_within_eps": 1.0, "p_A4_worse": 0.04}, "V2_minus_V3": [-0.093, -0.006, 0.078], "A2_minus_V3": [0.412, 0.572, 0.75], "A1_min": 13.678201705707679, "A3_min": 34.9550794799451, "oracle_same": 0.885, "oracle_self_regret": 0.0809}
+
+[independent run noise sd=0.2] {"A4_sparse_profile": {"mean": 0.374, "ci": [0.109, 0.353, 0.739]}, "V2_medium_cb": {"mean": 0.375, "ci": [0.11, 0.357, 0.728]}, "V3_dense_full": {"mean": 0.377, "ci": [0.116, 0.358, 0.738]}, "A2_no_batch_cont": {"mean": 0.996, "ci": [0.567, 0.978, 1.549]}, "A1_no_phase_sep": {"mean": 17.276, "ci": [13.85, 17.204, 21.392]}, "A3_no_queue_sim": {"mean": 42.944, "ci": [35.227, 42.679, 52.538]}, "A4_minus_V3": {"mean": -0.0029, "ci": [-0.035, -0.014, 0.081], "p_within_eps": 0.9825, "p_A4_worse": 0.2295}, "V2_minus_V3": [-0.168, -0.004, 0.166], "A2_minus_V3": [0.318, 0.609, 0.957], "A1_min": 11.789628690672375, "A3_min": 28.00052197825159, "oracle_same": 0.776, "oracle_self_regret": 0.2982}
+
+-- session-2 runs: 14
+session-2 latencies x0.8: R A4 0.1549 V2 0.1639 V3 0.1688; oracle config changes 0/12, replica-count changes 0: []
+session-2 latencies x0.9: R A4 0.1182 V2 0.1271 V3 0.1321; oracle config changes 0/12, replica-count changes 0: []
+session-2 latencies x0.95: R A4 0.0998 V2 0.1088 V3 0.1137; oracle config changes 0/12, replica-count changes 0: []
+session-2 latencies x1.05: R A4 0.0631 V2 0.0721 V3 0.0770; oracle config changes 0/12, replica-count changes 0: []
+session-2 latencies x1.1: R A4 0.0630 V2 0.0720 V3 0.0769; oracle config changes 1/12, replica-count changes 0: [('code', 0.558, 'tight', 'r2_s16_b512', 'r2_s4_b512')]
+session-2 latencies x1.2: R A4 0.0630 V2 0.0720 V3 0.0769; oracle config changes 1/12, replica-count changes 0: [('code', 0.558, 'tight', 'r2_s16_b512', 'r2_s4_b512')]
+without qwen7b_awq (24 scenarios): {'6pt_ctx': {'R': 0.087, 'Rt': 0.035}, 'A1_no_phase_sep': {'R': 13.679, 'Rt': 8.436}, 'A2_no_batch_cont': {'R': 0.889, 'Rt': 0.641}, 'A3_no_queue_sim': {'R': 51.178, 'Rt': 21.248}, 'A4_sparse_profile': {'R': 0.074, 'Rt': 0.043}, 'V0_analytical': {'R': 51.178, 'Rt': 21.248}, 'V1_sparse_coarse': {'R': 51.178, 'Rt': 21.248}, 'V2_medium_cb': {'R': 0.087, 'Rt': 0.035}, 'V3_dense_full': {'R': 0.095, 'Rt': 0.064}, 'dense_noctx': {'R': 0.074, 'Rt': 0.043}}
+A4 decode-fit error % at profiled points qwen05b {'ctx128': {1: 0, 4: 22, 16: 63, 32: 103, 64: 161}, 'ctx512': {1: -6, 4: 11, 16: 31, 32: 44, 64: 56}, 'ctx1024': {1: -12, 4: -2, 16: -1, 32: -3, 64: 0}}
+A4 decode-fit error % at profiled points tinyllama1b {'ctx128': {1: 0, 4: 53, 16: 84, 32: 85, 64: 149}, 'ctx512': {1: -6, 4: 38, 16: 40, 32: 38, 64: 53}, 'ctx1024': {1: 28, 4: 25, 16: 11, 32: -1, 64: 0}}
+A4 decode-fit error % at profiled points qwen7b_awq {'ctx128': {1: 0, 4: 21, 16: 60, 32: 84, 64: 110}, 'ctx512': {1: 0, 4: 13, 16: 29, 32: 37, 64: 44}, 'ctx1024': {1: -2, 4: 3, 16: 7, 32: 2, 64: 0}}
+
+break-even: saves 288.0 GPU-s = $0.0280; dR=-0.0139 (no crossover)
+
+================ E1 experiment1_overload
+
+-- summary (R, tie-averaged R, miss%, top1%, MAPE%, grid s, code R, code Rt)
+                         R       Rt   miss    top1    mape     grid    R_conv  Rt_conv   R_code  Rt_code       xR      xRt
+variant                                                                                                                   
+6pt_ctx              5.227    5.750  2.778  47.222  16.259  157.489     9.174    9.132    1.281    2.369    1.112    1.122
+A1_no_phase_sep     77.435  103.331  2.778  22.222  70.301  429.027    36.704   40.944  118.165  165.718   16.465   20.167
+A2_no_batch_cont     3.745    4.339  2.778  44.444  19.353  429.027     7.258    7.562    0.232    1.116    0.796    0.847
+A3_no_queue_sim    791.491  581.450  2.778   0.000  78.805  429.027  1144.390  750.591  438.591  412.309  168.296  113.478
+A4_sparse_profile    5.099    5.622  2.778  47.222  24.981  138.737     9.127    9.085    1.072    2.159    1.084    1.097
+V0_analytical      791.491  538.099  2.778   0.000  82.568    0.000  1144.390  678.962  438.591  397.237  168.296  105.018
+V1_sparse_coarse   791.491  538.099  2.778   0.000  76.394  138.737  1144.390  678.962  438.591  397.237  168.296  105.018
+V2_medium_cb         4.808    5.229  2.778  50.000  13.910  206.173     9.174    9.132    0.442    1.326    1.022    1.020
+V3_dense_full        4.703    5.124  2.778  52.778  14.327  429.027     9.174    9.132    0.232    1.116    1.000    1.000
+dense_noctx          4.703    5.275  2.778  52.778  13.942  429.029     9.174    9.435    0.232    1.116    1.000    1.030
+
+-- R minus V3, scope=all; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                      diff       lo        hi     lo90      hi90      p worse better  nz   n    maxabs  equiv   holm
+V0_analytical     786.7876 513.0975 1066.7647 555.7270 1024.2605 0.0005    36      0  12  12 3498.2001  False 0.0034
+V1_sparse_coarse  786.7876 513.0975 1066.7647 555.7270 1024.2605 0.0005    36      0  12  12 3498.2001  False 0.0034
+V2_medium_cb        0.1049   0.0000    0.3146   0.0000    0.3146 1.0000     1      0   1  12    3.7751  False 1.0000
+A1_no_phase_sep    72.7318  34.7989  119.7946  39.6475  111.6090 0.0005    26      5  12  12  525.0564  False 0.0034
+A2_no_batch_cont   -0.9576  -2.8761    0.1416  -2.5619    0.1089 0.5000     5      2   5  12   83.1045  False 1.0000
+A3_no_queue_sim   786.7876 513.0975 1066.7647 555.7270 1024.2605 0.0005    36      0  12  12 3498.2001  False 0.0034
+A4_sparse_profile   0.3963  -0.0467    1.0233  -0.0234    0.8911 0.5000     4      1   3  12    8.4860  False 1.0000
+dense_noctx         0.0000   0.0000    0.0000   0.0000    0.0000 1.0000     0      0   0  12    0.0000   True    NaN
+6pt_ctx             0.5245   0.0000    1.1281   0.1049    1.0218 0.2500     3      0   3  12    8.4860  False    NaN
+
+-- Rt minus V3, scope=all; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                      diff       lo       hi     lo90     hi90      p worse better  nz   n    maxabs  equiv   holm
+V0_analytical     532.9756 349.7645 719.7665 378.1596 690.9445 0.0005    36      0  12  12 2354.5068  False 0.0034
+V1_sparse_coarse  532.9756 349.7645 719.7665 378.1596 690.9445 0.0005    36      0  12  12 2354.5068  False 0.0034
+V2_medium_cb        0.1049   0.0000   0.3146   0.0000   0.3146 1.0000     1      0   1  12    3.7751  False 1.0000
+A1_no_phase_sep    98.2072  44.2532 162.3785  51.5643 150.9376 0.0005    32      2  12  12  525.0564  False 0.0034
+A2_no_batch_cont   -0.7850  -2.7418   0.4456  -2.4522   0.3644 0.6875    11      2   6  12   83.1045  False 1.0000
+A3_no_queue_sim   576.3260 373.2579 787.9884 402.1502 754.9057 0.0005    36      0  12  12 3031.9243  False 0.0034
+A4_sparse_profile   0.4982  -0.0467   1.2789  -0.0234   1.0932 0.5000     4      1   3  12   10.2903  False 1.0000
+dense_noctx         0.1515   0.0000   0.4098   0.0000   0.3874 0.5000     6      0   2  12    1.8823  False    NaN
+6pt_ctx             0.6264   0.0000   1.3791   0.1049   1.2287 0.2500     3      0   3  12   10.2903  False    NaN
+
+-- R minus V3, scope=code; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                      diff       lo       hi     lo90     hi90      p worse better nz  n    maxabs  equiv   holm
+V0_analytical     438.3587 233.4088 641.3172 272.7057 607.2563 0.0312    18      0  6  6 1738.6136  False 0.2188
+V1_sparse_coarse  438.3587 233.4088 641.3172 272.7057 607.2563 0.0312    18      0  6  6 1738.6136  False 0.2188
+V2_medium_cb        0.2097   0.0000   0.6292   0.0000   0.6292 1.0000     1      0  1  6    3.7751  False 1.0000
+A1_no_phase_sep   117.9331  57.8561 189.8068  65.1010 175.8647 0.0312    17      1  6  6  525.0564  False 0.2188
+A2_no_batch_cont    0.0000   0.0000   0.0000   0.0000   0.0000 1.0000     0      0  0  6    0.0000   True 1.0000
+A3_no_queue_sim   438.3587 233.4088 641.3172 272.7057 607.2563 0.0312    18      0  6  6 1738.6136  False 0.2188
+A4_sparse_profile   0.8393   0.0000   1.7822   0.0000   1.6786 0.5000     2      0  2  6    8.4860  False 1.0000
+dense_noctx         0.0000   0.0000   0.0000   0.0000   0.0000 1.0000     0      0  0  6    0.0000   True    NaN
+6pt_ctx             1.0490   0.2097   1.9919   0.3679   1.8364 0.2500     3      0  3  6    8.4860  False    NaN
+
+-- Rt minus V3, scope=code; cluster bootstrap CIs; exact sign-flip p; Holm over 7; equivalence |d|<0.1 by 90% CI
+                      diff       lo       hi     lo90     hi90      p worse better nz  n    maxabs  equiv   holm
+V0_analytical     396.1207 183.0107 610.8940 212.0816 581.8231 0.0312    18      0  6  6 1639.7345  False 0.2188
+V1_sparse_coarse  396.1207 183.0107 610.8940 212.0816 581.8231 0.0312    18      0  6  6 1639.7345  False 0.2188
+V2_medium_cb        0.2097   0.0000   0.6292   0.0000   0.6292 1.0000     1      0  1  6    3.7751  False 1.0000
+A1_no_phase_sep   164.6019  79.4388 253.2379  91.4048 240.0011 0.0312    18      0  6  6  525.0564  False 0.2188
+A2_no_batch_cont    0.0000   0.0000   0.0000   0.0000   0.0000 1.0000     0      0  0  6    0.0000   True 1.0000
+A3_no_queue_sim   411.1927 197.3077 633.6243 226.3786 599.7418 0.0312    18      0  6  6 1639.7345  False 0.2188
+A4_sparse_profile   1.0431   0.0000   2.1865   0.0000   2.0863 0.5000     2      0  2  6   10.2903  False 1.0000
+dense_noctx         0.0000   0.0000   0.0000   0.0000   0.0000 1.0000     0      0  0  6    0.0000   True    NaN
+6pt_ctx             1.2529   0.2097   2.3962   0.4195   2.1957 0.2500     3      0  3  6   10.2903  False    NaN
+A4 minus A2, R: {'diff': 1.3539, 'lo': 0.0437, 'hi': 3.2473, 'lo90': 0.169, 'hi90': 2.9282, 'p': 0.125, 'worse': 5.0, 'better': 5.0, 'nz': 7.0, 'n': 12.0, 'maxabs': 83.1045, 'equiv': 0.0}
+A4 minus dense_noctx, R: {'diff': 0.3963, 'lo': -0.0467, 'hi': 1.0233, 'lo90': -0.0234, 'hi90': 0.8911, 'p': 0.5, 'worse': 4.0, 'better': 1.0, 'nz': 3.0, 'n': 12.0, 'maxabs': 8.486, 'equiv': 0.0}
+
+-- scenarios where A2_no_batch_cont differs from V3
+                                     oracle          pick        pickV3       R    R_V3
+model       trace qps  tier                                                            
+qwen05b     conv  14.0 loose    r2_s16_b512  r2_s16_b2048   r2_s16_b512   0.893   0.000
+qwen7b_awq  conv  6.0  medium   r2_s64_b512  r2_s16_b2048   r2_s64_b512  52.064   0.000
+                       tight    r2_s64_b512   r2_s64_b512  r2_s64_b2048   0.000  83.104
+                  14.0 medium   r2_s64_b512  r2_s16_b2048   r2_s64_b512  59.176   0.000
+                       tight    r2_s64_b512   r2_s64_b512  r2_s64_b2048   0.000  65.791
+tinyllama1b conv  6.0  loose    r2_s16_b512  r2_s16_b2048   r2_s16_b512   0.370   0.000
+                  14.0 tight   r2_s64_b2048   r2_s64_b512  r2_s64_b2048   1.918   0.000
+
+-- scenarios where A4_sparse_profile differs from V3
+                                     oracle          pick       pickV3      R   R_V3
+model       trace qps  tier                                                         
+tinyllama1b code  6.0  medium   r2_s4_b2048   r2_s16_b512   r2_s4_b512  7.572  0.950
+                  14.0 loose     r2_s4_b512   r2_s64_b512   r2_s4_b512  8.486  0.000
+            conv  6.0  loose    r2_s16_b512  r2_s16_b2048  r2_s16_b512  0.370  0.000
+                       medium  r2_s16_b2048   r2_s64_b512  r2_s16_b512  1.145  0.620
+                       tight   r2_s16_b2048  r2_s64_b2048  r2_s16_b512  1.428  3.164
+
+-- scenarios where V2_medium_cb differs from V3
+                               oracle         pick      pickV3      R  R_V3
+model   trace qps  tier                                                    
+qwen05b code  14.0 medium  r2_s4_b512  r2_s4_b2048  r2_s4_b512  3.775   0.0
+
+-- scenarios where dense_noctx differs from V3
+Empty DataFrame
+Columns: [oracle, pick, pickV3, R, R_V3]
+Index: []
+
+-- scenarios where 6pt_ctx differs from V3
+                                    oracle         pick      pickV3      R  R_V3
+model       trace qps  tier                                                     
+qwen05b     code  14.0 medium   r2_s4_b512  r2_s4_b2048  r2_s4_b512  3.775  0.00
+tinyllama1b code  6.0  medium  r2_s4_b2048  r2_s16_b512  r2_s4_b512  7.572  0.95
+                  14.0 loose    r2_s4_b512  r2_s64_b512  r2_s4_b512  8.486  0.00
+
+noise check, no noise: [  5.0993   4.8078   4.703    3.7454  77.4348 791.4905   1.       0.    ]
+request resampling block=1: median (p90) half-width of 95% interval on P99, % : ttft 4.4 (15.4), tpot 12.0 (24.7)
+
+[request bootstrap, block 1] {"A4_sparse_profile": {"mean": 5.063, "ci": [1.852, 5.102, 8.288]}, "V2_medium_cb": {"mean": 4.756, "ci": [1.703, 4.785, 7.85]}, "V3_dense_full": {"mean": 4.627, "ci": [1.573, 4.662, 7.698]}, "A2_no_batch_cont": {"mean": 4.151, "ci": [2.997, 4.137, 5.288]}, "A1_no_phase_sep": {"mean": 77.088, "ci": [73.251, 77.113, 81.106]}, "A3_no_queue_sim": {"mean": 786.773, "ci": [756.71, 789.669, 799.905]}, "A4_minus_V3": {"mean": 0.4367, "ci": [0.048, 0.43, 0.87], "p_within_eps": 0.047, "p_A4_worse": 0.9875}, "V2_minus_V3": [-0.062, 0.107, 0.289], "A2_minus_V3": [-3.638, -0.578, 3.207], "A1_min": 70.32655375580163, "A3_min": 721.7282305949406, "oracle_same": 0.819, "oracle_self_regret": 0.5118}
+request resampling block=10: median (p90) half-width of 95% interval on P99, % : ttft 11.2 (27.2), tpot 13.1 (26.4)
+
+[request bootstrap, block 10] {"A4_sparse_profile": {"mean": 5.602, "ci": [1.904, 5.439, 10.176]}, "V2_medium_cb": {"mean": 5.247, "ci": [1.736, 5.101, 9.529]}, "V3_dense_full": {"mean": 5.134, "ci": [1.597, 4.997, 9.385]}, "A2_no_batch_cont": {"mean": 4.17, "ci": [2.851, 4.17, 5.562]}, "A1_no_phase_sep": {"mean": 75.414, "ci": [67.059, 76.073, 80.937]}, "A3_no_queue_sim": {"mean": 765.872, "ci": [637.159, 790.577, 798.499]}, "A4_minus_V3": {"mean": 0.4679, "ci": [0.03, 0.463, 0.912], "p_within_eps": 0.0285, "p_A4_worse": 0.981}, "V2_minus_V3": [-0.18, 0.105, 0.294], "A2_minus_V3": [-5.538, -0.842, 2.907], "A1_min": 55.8188047954233, "A3_min": 488.54441003647946, "oracle_same": 0.798, "oracle_self_regret": 0.7607}
+
+[independent run noise sd=0.05] {"A4_sparse_profile": {"mean": 8.208, "ci": [2.877, 8.051, 14.905]}, "V2_medium_cb": {"mean": 7.908, "ci": [2.585, 7.733, 14.645]}, "V3_dense_full": {"mean": 7.803, "ci": [2.491, 7.668, 14.441]}, "A2_no_batch_cont": {"mean": 6.848, "ci": [3.156, 6.408, 12.58]}, "A1_no_phase_sep": {"mean": 80.521, "ci": [71.664, 80.439, 89.676]}, "A3_no_queue_sim": {"mean": 795.108, "ci": [761.481, 795.204, 830.02]}, "A4_minus_V3": {"mean": 0.4054, "ci": [-0.008, 0.411, 0.822], "p_within_eps": 0.072, "p_A4_worse": 0.972}, "V2_minus_V3": [-0.07, 0.106, 0.283], "A2_minus_V3": [-5.981, -0.968, 3.908], "A1_min": 62.852872255170354, "A3_min": 735.0972488806947, "oracle_same": 0.687, "oracle_self_regret": 3.0979}
+
+[independent run noise sd=0.1] {"A4_sparse_profile": {"mean": 13.92, "ci": [4.421, 13.371, 26.819]}, "V2_medium_cb": {"mean": 13.637, "ci": [3.997, 13.036, 26.574]}, "V3_dense_full": {"mean": 13.53, "ci": [3.908, 12.974, 26.483]}, "A2_no_batch_cont": {"mean": 12.588, "ci": [4.408, 11.887, 25.783]}, "A1_no_phase_sep": {"mean": 86.441, "ci": [71.424, 86.043, 103.991]}, "A3_no_queue_sim": {"mean": 804.326, "ci": [734.688, 804.399, 873.357]}, "A4_minus_V3": {"mean": 0.3906, "ci": [-0.46, 0.39, 1.178], "p_within_eps": 0.1225, "p_A4_worse": 0.8215}, "V2_minus_V3": [-0.242, 0.107, 0.457], "A2_minus_V3": [-10.548, -0.925, 8.388], "A1_min": 60.69365563482875, "A3_min": 692.1854394263399, "oracle_same": 0.564, "oracle_self_regret": 8.7449}
+
+[independent run noise sd=0.2] {"A4_sparse_profile": {"mean": 30.018, "ci": [9.137, 28.631, 57.86]}, "V2_medium_cb": {"mean": 29.729, "ci": [9.198, 28.418, 57.263]}, "V3_dense_full": {"mean": 29.623, "ci": [9.071, 28.247, 57.299]}, "A2_no_batch_cont": {"mean": 28.789, "ci": [9.925, 27.206, 56.935]}, "A1_no_phase_sep": {"mean": 103.372, "ci": [74.422, 102.672, 136.529]}, "A3_no_queue_sim": {"mean": 834.279, "ci": [703.663, 831.345, 974.355]}, "A4_minus_V3": {"mean": 0.3943, "ci": [-1.291, 0.407, 1.991], "p_within_eps": 0.078, "p_A4_worse": 0.6825}, "V2_minus_V3": [-0.63, 0.098, 0.876], "A2_minus_V3": [-20.514, -0.595, 17.91], "A1_min": 58.78615096595966, "A3_min": 610.8152894520147, "oracle_same": 0.435, "oracle_self_regret": 24.7842}
+
+break-even: saves 290.3 GPU-s = $0.0282; dR=0.3963; cost $0.2774/h; horizon 6.1 min

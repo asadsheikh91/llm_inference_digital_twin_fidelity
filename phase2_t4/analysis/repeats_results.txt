@@ -1,0 +1,397 @@
+== integrity
+7b runs 144 duplicates 0 incomplete 0 token mismatch 0 attempts>1: 0 max P99 recompute diff 0.005 max send delay ms 15.0 | simulator True recs locked True chat trace True last start h 8.208
+small runs 432 duplicates 0 incomplete 0 token mismatch 0 attempts>1: 0 max P99 recompute diff 0.005 max send delay ms 5.0 | simulator True recs locked True chat trace True last start h 6.417
+throughput range 0.457 8.365 | requests 69120
+
+== T1 spread between repeats (percent)
+range:
+        p99_ttft_ms  p99_tpot_ms  p99_e2e_s
+count       216.00       216.00     216.00
+mean          6.27         2.93       3.58
+std          19.17         4.62       4.69
+min           0.00         0.01       0.02
+50%           1.87         1.26       1.24
+90%          12.27         7.29      10.83
+95%          15.61        12.11      14.56
+max         170.10        32.62      22.95
+sd/mean:
+        p99_ttft_ms  p99_tpot_ms  p99_e2e_s
+count       216.00       216.00     216.00
+mean          3.54         1.64       2.05
+std          10.95         2.52       2.77
+min           0.00         0.00       0.01
+50%           1.09         0.71       0.69
+90%           6.93         4.09       6.30
+95%           8.48         7.02       7.99
+max          97.17        18.02      13.15
+median range by model:
+              p99_ttft_ms  p99_tpot_ms  p99_e2e_s
+model_tag                                       
+qwen05b             1.92         1.86       1.50
+qwen7b_awq          0.77         0.39       0.45
+tinyllama1b         4.02         1.92       2.67
+
+== mean regret by trace and measurement set (rep3 has the two small models only)
+R
+ variant     V0_analytical  V1_sparse_coarse  V2_medium_cb  V3_dense_full  A1_no_phase_sep  A2_no_batch_cont  A3_no_queue_sim  A4_sparse_profile
+     trace                                                                                                                                     
+rep1 chat          65.468            65.468         0.061          0.061            9.275             1.556           65.468              0.061
+     code          18.806            18.806         0.028          0.028           18.806             0.028           18.806              0.028
+     conv          74.092            74.092         0.317          0.336           19.503             2.019           74.092              0.308
+rep2 chat          65.111            65.111         0.061          0.061            9.240             1.527           65.111              0.061
+     code          18.802            18.802         0.027          0.027           18.802             0.027           18.802              0.027
+     conv          74.419            74.419         0.371          0.382           19.700             2.141           74.419              0.354
+rep3 chat          80.717            80.717         0.043          0.043            5.088             2.257           80.717              0.043
+     code          22.802            22.802         0.000          0.000           22.802             0.000           22.802              0.000
+     conv          93.909            93.909         0.523          0.592           11.766             3.053           93.909              0.551
+mean chat          65.229            65.229         0.059          0.059            9.249             1.529           65.229              0.059
+     code          18.711            18.711         0.028          0.028           18.711             0.028           18.711              0.028
+     conv          74.320            74.320         0.345          0.371           19.630             2.101           74.320              0.343
+exp2 code          15.909            15.909         0.068          0.068           15.909             0.068           15.909              0.068
+     conv          67.021            67.021         0.113          0.123           17.022             1.256           67.021              0.095
+Rt
+ variant     V0_analytical  V1_sparse_coarse  V2_medium_cb  V3_dense_full  A1_no_phase_sep  A2_no_batch_cont  A3_no_queue_sim  A4_sparse_profile
+     trace                                                                                                                                     
+rep1 chat          24.303            24.303         0.038          0.038            5.531             1.023           24.303              0.038
+     code          17.824            17.824         0.059          0.059           17.824             0.103           17.824              0.059
+     conv          29.423            29.423         0.147          0.195           10.558             1.420           29.423              0.167
+rep2 chat          24.203            24.203         0.037          0.037            5.504             1.007           24.203              0.037
+     code          17.786            17.786         0.053          0.053           17.786             0.117           17.786              0.053
+     conv          29.449            29.449         0.150          0.203           10.557             1.437           29.449              0.175
+rep3 chat          28.549            28.549         0.013          0.013            3.131             1.356           28.549              0.013
+     code          14.459            14.459         0.042          0.042           14.459             0.067           14.459              0.042
+     conv          34.814            34.814         0.231          0.311            6.515             2.165           34.814              0.270
+mean chat          24.221            24.221         0.037          0.037            5.502             1.001           24.221              0.037
+     code          17.767            17.767         0.057          0.057           17.767             0.107           17.767              0.057
+     conv          29.442            29.442         0.150          0.202           10.568             1.441           29.442              0.174
+exp2 code          16.001            16.001         0.064          0.064           16.001             0.109           16.001              0.064
+     conv          26.262            26.262         0.044          0.082            9.178             0.859           26.262              0.054
+
+-- mean of repeats, chat: 18 scenarios, reachable 18, two-GPU oracle 4, random 12.601
+                         R      Rt    miss    top1    mape        xR      xRt
+variant                                                                     
+V0_analytical      65.229  24.221  88.889  11.111  65.978  1100.977  649.619
+V1_sparse_coarse   65.229  24.221  88.889  11.111  59.904  1100.977  649.619
+V2_medium_cb        0.059   0.037   5.556  83.333   7.375     1.000    1.000
+V3_dense_full       0.059   0.037   5.556  83.333   9.418     1.000    1.000
+A1_no_phase_sep     9.249   5.502  66.667  33.333  56.158   156.111  147.577
+A2_no_batch_cont    1.529   1.001  22.222  72.222  15.688    25.813   26.853
+A3_no_queue_sim    65.229  24.221  88.889  11.111  61.751  1100.977  649.619
+A4_sparse_profile   0.059   0.037   5.556  72.222  15.888     1.000    1.000
+R minus V3
+                      diff      lo       hi    lo90     hi90      p worse better nz  n  equiv   holm
+V0_analytical     65.1700 17.3143 114.2093 23.7625 107.7841 0.0312    15      0  6  6  False 0.2188
+V1_sparse_coarse  65.1700 17.3143 114.2093 23.7625 107.7841 0.0312    15      0  6  6  False 0.2188
+V2_medium_cb       0.0000  0.0000   0.0000  0.0000   0.0000 1.0000     0      0  0  6   True 1.0000
+A1_no_phase_sep    9.1898  3.8997  18.3647  4.0602  17.7495 0.0312    11      0  6  6  False 0.2188
+A2_no_batch_cont   1.4701 -0.0556   4.2141 -0.0278   4.0466 0.5000     3      1  3  6  False 1.0000
+A3_no_queue_sim   65.1700 17.3143 114.2093 23.7625 107.7841 0.0312    15      0  6  6  False 0.2188
+A4_sparse_profile  0.0000  0.0000   0.0000  0.0000   0.0000 1.0000     0      0  0  6   True 1.0000
+Rt minus V3
+                      diff     lo      hi   lo90    hi90      p worse better nz  n  equiv   holm
+V0_analytical     24.1833 7.2148 41.7917 9.7030 39.9149 0.0312    15      0  6  6  False 0.2188
+V1_sparse_coarse  24.1833 7.2148 41.7917 9.7030 39.9149 0.0312    15      0  6  6  False 0.2188
+V2_medium_cb       0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+A1_no_phase_sep    5.4650 1.8356 11.1895 1.9447 10.4765 0.0312    11      0  6  6  False 0.2188
+A2_no_batch_cont   0.9639 0.0412  2.6247 0.0753  2.5836 0.2500     4      0  3  6  False 0.7500
+A3_no_queue_sim   24.1833 7.2148 41.7917 9.7030 39.9149 0.0312    15      0  6  6  False 0.2188
+A4_sparse_profile  0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+
+-- mean of repeats, conv: 18 scenarios, reachable 18, two-GPU oracle 5, random 15.206
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      74.320  29.442  88.889  11.111  65.018  200.340  145.903
+V1_sparse_coarse   74.320  29.442  88.889  11.111  58.713  200.340  145.903
+V2_medium_cb        0.345   0.150  16.667  83.333   6.874    0.931    0.745
+V3_dense_full       0.371   0.202  16.667  77.778   8.490    1.000    1.000
+A1_no_phase_sep    19.630  10.568  77.778  22.222  57.763   52.915   52.369
+A2_no_batch_cont    2.101   1.441  33.333  66.667  15.355    5.663    7.139
+A3_no_queue_sim    74.320  29.442  88.889  11.111  60.393  200.340  145.903
+A4_sparse_profile   0.343   0.174  16.667  77.778  14.119    0.925    0.862
+R minus V3
+                      diff      lo       hi    lo90     hi90      p worse better nz  n  equiv   holm
+V0_analytical     73.9493 19.4967 129.5283 27.7769 122.3741 0.0312    15      0  6  6  False 0.2188
+V1_sparse_coarse  73.9493 19.4967 129.5283 27.7769 122.3741 0.0312    15      0  6  6  False 0.2188
+V2_medium_cb      -0.0256 -0.0833   0.0065 -0.0812   0.0043 1.0000     1      1  2  6   True 1.0000
+A1_no_phase_sep   19.2589  5.7024  40.3808  6.4329  38.1540 0.0312    12      0  6  6  False 0.2188
+A2_no_batch_cont   1.7300 -0.0484   5.0482 -0.0242   4.9169 0.5000     4      1  3  6  False 1.0000
+A3_no_queue_sim   73.9493 19.4967 129.5283 27.7769 122.3741 0.0312    15      0  6  6  False 0.2188
+A4_sparse_profile -0.0278 -0.0833   0.0000 -0.0833   0.0000 1.0000     0      1  1  6   True 1.0000
+Rt minus V3
+                      diff      lo      hi    lo90    hi90      p worse better nz  n  equiv   holm
+V0_analytical     29.2401  8.6783 50.4213 11.5589 47.3103 0.0312    15      0  6  6  False 0.2188
+V1_sparse_coarse  29.2401  8.6783 50.4213 11.5589 47.3103 0.0312    15      0  6  6  False 0.2188
+V2_medium_cb      -0.0514 -0.1111  0.0000 -0.1028  0.0000 0.5000     0      2  2  6  False 1.0000
+A1_no_phase_sep   10.3657  2.6227 21.9857  3.0063 20.2923 0.0312    12      0  6  6  False 0.2188
+A2_no_batch_cont   1.2388 -0.0277  3.7150 -0.0201  3.6797 0.5000     4      1  3  6  False 1.0000
+A3_no_queue_sim   29.2401  8.6783 50.4213 11.5589 47.3103 0.0312    15      0  6  6  False 0.2188
+A4_sparse_profile -0.0278 -0.0833  0.0000 -0.0833  0.0000 1.0000     0      1  1  6   True 1.0000
+
+-- mean of repeats, code: 18 scenarios, reachable 14, two-GPU oracle 10, random 9.344
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      18.711  17.767  44.444  33.333  55.683  673.591  312.879
+V1_sparse_coarse   18.711  17.767  44.444  33.333  48.555  673.591  312.879
+V2_medium_cb        0.028   0.057   0.000  94.444   9.811    1.000    1.000
+V3_dense_full       0.028   0.057   0.000  94.444  11.675    1.000    1.000
+A1_no_phase_sep    18.711  17.767  44.444  33.333  56.587  673.591  312.879
+A2_no_batch_cont    0.028   0.107   0.000  94.444  13.174    1.000    1.890
+A3_no_queue_sim    18.711  17.767  44.444  33.333  49.957  673.591  312.879
+A4_sparse_profile   0.028   0.057   0.000  94.444  12.551    1.000    1.000
+R minus V3
+                      diff     lo      hi   lo90    hi90      p worse better nz  n  equiv   holm
+V0_analytical     18.6831 4.4758 33.8946 6.1950 31.8805 0.0312    12      1  6  6  False 0.2188
+V1_sparse_coarse  18.6831 4.4758 33.8946 6.1950 31.8805 0.0312    12      1  6  6  False 0.2188
+V2_medium_cb       0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+A1_no_phase_sep   18.6831 4.4758 33.8946 6.1950 31.8805 0.0312    12      1  6  6  False 0.2188
+A2_no_batch_cont   0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+A3_no_queue_sim   18.6831 4.4758 33.8946 6.1950 31.8805 0.0312    12      1  6  6  False 0.2188
+A4_sparse_profile  0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+Rt minus V3
+                      diff     lo      hi   lo90    hi90      p worse better nz  n  equiv   holm
+V0_analytical     17.7100 7.5519 28.4064 8.7284 26.6488 0.0312    14      0  6  6  False 0.2188
+V1_sparse_coarse  17.7100 7.5519 28.4064 8.7284 26.6488 0.0312    14      0  6  6  False 0.2188
+V2_medium_cb       0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+A1_no_phase_sep   17.7100 7.5519 28.4064 8.7284 26.6488 0.0312    14      0  6  6  False 0.2188
+A2_no_batch_cont   0.0506 0.0000  0.1052 0.0000  0.1011 0.5000     2      0  2  6  False 1.0000
+A3_no_queue_sim   17.7100 7.5519 28.4064 8.7284 26.6488 0.0312    14      0  6  6  False 0.2188
+A4_sparse_profile  0.0000 0.0000  0.0000 0.0000  0.0000 1.0000     0      0  0  6   True 1.0000
+
+-- mean of repeats, all: 54 scenarios, reachable 50, two-GPU oracle 19, random 12.384
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      52.753  23.810  74.074  18.519  62.226  345.551  241.429
+V1_sparse_coarse   52.753  23.810  74.074  18.519  55.724  345.551  241.429
+V2_medium_cb        0.144   0.081   7.407  87.037   8.020    0.944    0.826
+V3_dense_full       0.153   0.099   7.407  85.185   9.861    1.000    1.000
+A1_no_phase_sep    15.863  11.279  62.963  29.630  56.836  103.909  114.367
+A2_no_batch_cont    1.219   0.850  18.519  77.778  14.739    7.987    8.616
+A3_no_queue_sim    52.753  23.810  74.074  18.519  57.367  345.551  241.429
+A4_sparse_profile   0.143   0.089   7.407  81.481  14.186    0.939    0.906
+R minus V3
+                      diff      lo      hi    lo90    hi90      p worse better  nz   n  equiv   holm
+V0_analytical     52.6008 26.7540 81.3431 30.4355 76.7244 0.0000    42      1  18  18  False 0.0001
+V1_sparse_coarse  52.6008 26.7540 81.3431 30.4355 76.7244 0.0000    42      1  18  18  False 0.0001
+V2_medium_cb      -0.0085 -0.0278  0.0022 -0.0271  0.0014 1.0000     1      1   2  18   True 1.0000
+A1_no_phase_sep   15.7106  7.8437 25.1201  8.9694 23.4635 0.0000    35      1  18  18  False 0.0001
+A2_no_batch_cont   1.0667  0.0184  2.5525  0.0557  2.2125 0.1250     7      2   6  18  False 0.3750
+A3_no_queue_sim   52.6008 26.7540 81.3431 30.4355 76.7244 0.0000    42      1  18  18  False 0.0001
+A4_sparse_profile -0.0093 -0.0278  0.0000 -0.0278  0.0000 1.0000     0      1   1  18   True 1.0000
+Rt minus V3
+                      diff      lo      hi    lo90    hi90      p worse better  nz   n  equiv   holm
+V0_analytical     23.7111 13.9548 34.0850 15.4630 32.3440 0.0000    44      0  18  18  False 0.0001
+V1_sparse_coarse  23.7111 13.9548 34.0850 15.4630 32.3440 0.0000    44      0  18  18  False 0.0001
+V2_medium_cb      -0.0171 -0.0435  0.0000 -0.0357  0.0000 0.5000     0      2   2  18   True 1.0000
+A1_no_phase_sep   11.1802  5.8345 17.1782  6.5991 16.1305 0.0000    37      0  18  18  False 0.0001
+A2_no_batch_cont   0.7511  0.0416  1.7962  0.0576  1.5814 0.0156    10      1   8  18  False 0.0469
+A3_no_queue_sim   23.7111 13.9548 34.0850 15.4630 32.3440 0.0000    44      0  18  18  False 0.0001
+A4_sparse_profile -0.0093 -0.0278  0.0000 -0.0278  0.0000 1.0000     0      1   1  18   True 1.0000
+
+chat R per model
+ variant      V0_analytical  V1_sparse_coarse  V2_medium_cb  V3_dense_full  A1_no_phase_sep  A2_no_batch_cont  A3_no_queue_sim  A4_sparse_profile
+model_tag                                                                                                                                       
+qwen05b             84.532            84.532         0.094          0.094            5.628             4.169           84.532              0.094
+qwen7b_awq          33.895            33.895         0.083          0.083           17.521             0.000           33.895              0.083
+tinyllama1b         77.261            77.261         0.000          0.000            4.598             0.419           77.261              0.000
+
+== A4-V3 in each set
+rep1 all n 54 {'diff': -0.0093, 'lo': -0.0278, 'hi': 0.0, 'lo90': -0.0278, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+rep1 chat n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+rep1 code n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+rep1 conv n 18 {'diff': -0.0278, 'lo': -0.0833, 'hi': 0.0, 'lo90': -0.0833, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+rep2 all n 54 {'diff': -0.0093, 'lo': -0.0278, 'hi': 0.0, 'lo90': -0.0278, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+rep2 chat n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+rep2 code n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+rep2 conv n 18 {'diff': -0.0278, 'lo': -0.0833, 'hi': 0.0, 'lo90': -0.0833, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+rep3 all n 36 {'diff': -0.0139, 'lo': -0.0417, 'hi': 0.0, 'lo90': -0.0417, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+rep3 chat n 12 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+rep3 code n 12 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+rep3 conv n 12 {'diff': -0.0417, 'lo': -0.125, 'hi': 0.0, 'lo90': -0.0833, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+mean all n 54 {'diff': -0.0093, 'lo': -0.0278, 'hi': 0.0, 'lo90': -0.0278, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+mean chat n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+mean code n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+mean conv n 18 {'diff': -0.0278, 'lo': -0.0833, 'hi': 0.0, 'lo90': -0.0833, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+exp2 all n 36 {'diff': -0.0139, 'lo': -0.0417, 'hi': 0.0, 'lo90': -0.0417, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+exp2 code n 18 {'diff': 0.0, 'lo': 0.0, 'hi': 0.0, 'lo90': 0.0, 'hi90': 0.0, 'worse': 0.0, 'better': 0.0, 'equiv': 1.0}
+exp2 conv n 18 {'diff': -0.0278, 'lo': -0.0833, 'hi': 0.0, 'lo90': -0.0833, 'hi90': 0.0, 'worse': 0.0, 'better': 1.0, 'equiv': 1.0}
+
+scenarios (mean of repeats) where A4_sparse_profile and V3 differ in regret
+                                      oracle         pick       pickV3    R   R3
+model_tag   trace qps   tier                                                   
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512  0.0  0.5
+
+scenarios (mean of repeats) where V2_medium_cb and V3 differ in regret
+                                      oracle         pick       pickV3      R     R3
+model_tag   trace qps   tier                                                       
+qwen05b     conv  3.047 loose   r1_s16_b512  r1_s4_b2048   r1_s4_b512  3.237  3.198
+tinyllama1b conv  3.135 medium  r1_s64_b512  r1_s64_b512  r2_s16_b512  0.000  0.500
+
+scenarios (mean of repeats) where A2_no_batch_cont and V3 differ in regret
+                                      oracle          pick       pickV3       R     R3
+model_tag   trace qps   tier                                                         
+qwen05b     chat  6.986 medium  r1_s64_b512   r1_s16_b512  r1_s64_b512   3.599  0.000
+                        tight   r2_s16_b512  r1_s16_b2048  r2_s16_b512  20.847  0.000
+            conv  6.093 medium  r2_s16_b512   r1_s16_b512  r1_s64_b512  15.062  0.199
+                        tight   r2_s16_b512   r1_s64_b512  r2_s16_b512  14.784  0.000
+qwen7b_awq  chat  1.080 medium  r1_s16_b512   r1_s16_b512   r2_s4_b512   0.000  0.500
+            conv  0.896 tight   r2_s16_b512   r2_s4_b2048  r2_s16_b512   1.928  0.000
+tinyllama1b chat  3.620 medium  r1_s64_b512   r1_s16_b512  r1_s64_b512   2.516  0.000
+            conv  3.135 loose   r1_s64_b512   r1_s16_b512  r1_s64_b512   0.065  0.000
+                        medium  r1_s64_b512   r1_s64_b512  r2_s16_b512   0.000  0.500
+
+remaining A4 regret
+  model_tag trace   qps   tier        pick      oracle     R    Rt  miss  top1  reach
+   qwen05b  chat 3.493  loose  r1_s4_b512 r1_s16_b512 0.566 0.171   100     0      1
+   qwen05b  conv 3.047  loose  r1_s4_b512 r1_s16_b512 3.198 1.072   100     0      1
+   qwen05b  conv 6.093 medium r1_s64_b512 r2_s16_b512 0.199 0.597   100     0      1
+   qwen05b  conv 6.093  loose r1_s16_b512 r1_s64_b512 2.780 1.463   100     0      1
+qwen7b_awq  chat 1.080 medium  r2_s4_b512 r1_s16_b512 0.500 0.500     0     0      1
+qwen7b_awq  code 1.117  loose  r2_s4_b512  r1_s4_b512 0.500 0.500     0     0      1
+
+== oracle stability
+reps1-2, all models same config 53 same GPU count 54 of 54
+                                     rep1         rep2
+model_tag  trace qps   tier                           
+qwen7b_awq code  0.558 tight  r2_s64_b512  r2_s16_b512
+   7b only: config 17 GPU 18 of 18
+reps1-3, small models same config 36 same GPU count 36 of 36
+Empty DataFrame
+Columns: [rep1, rep2, rep3]
+Index: []
+mean vs exp2 same config 31 same GPU count 35 of 36
+                                       mean         exp2
+model_tag   trace qps   tier                            
+qwen05b     conv  6.093 medium  r2_s16_b512  r1_s64_b512
+qwen7b_awq  code  0.558 tight    r2_s4_b512  r2_s16_b512
+tinyllama1b code  4.578 tight    r2_s4_b512  r2_s4_b2048
+            conv  1.567 loose   r1_s16_b512   r1_s4_b512
+                  3.135 loose   r1_s64_b512  r1_s16_b512
+   7b only: config 11 GPU 12 of 12
+
+regret, in the repeats, of the configuration Experiment 2 called best:
+mean 0.0884 max 2.591
+
+== T7: change from Experiment 2
+p99_ttft_ms all: median 2.91 median abs 4.3 p90 abs 18.89
+                         count  median    min     max
+grp                                                  
+7b, session 1, one GPU      24    2.26  -0.51    5.47
+7b, session 1, two GPUs     10   -0.26  -3.79    5.31
+7b, session 2               14    1.74  -5.15    8.32
+small models                96    5.12 -74.15  115.33
+p99_tpot_ms all: median 2.32 median abs 3.04 p90 abs 13.27
+                         count  median   min    max
+grp                                                
+7b, session 1, one GPU      24    0.73 -2.09   7.26
+7b, session 1, two GPUs     10    1.09 -0.75  19.28
+7b, session 2               14   -3.04 -5.48   5.35
+small models                96    3.93 -9.95  30.55
+p99_e2e_s all: median 2.96 median abs 4.35 p90 abs 14.35
+                         count  median    min    max
+grp                                                 
+7b, session 1, one GPU      24    1.10  -0.13   4.06
+7b, session 1, two GPUs     10    0.27  -5.74   2.79
+7b, session 2               14    5.42  -9.15  18.19
+small models                96    7.30 -10.04  46.52
+7b mean regret, one session, by trace
+ variant  V0_analytical  V1_sparse_coarse  V2_medium_cb  V3_dense_full  A1_no_phase_sep  A2_no_batch_cont  A3_no_queue_sim  A4_sparse_profile
+trace                                                                                                                                       
+chat            33.895            33.895         0.083          0.083           17.521             0.000           33.895              0.083
+code             9.970             9.970         0.083          0.083            9.970             0.083            9.970              0.083
+conv            35.531            35.531         0.000          0.000           35.531             0.321           35.531              0.000
+7b conv+code: {'V0_analytical': 22.75, 'V1_sparse_coarse': 22.75, 'V2_medium_cb': 0.042, 'V3_dense_full': 0.042, 'A1_no_phase_sep': 22.75, 'A2_no_batch_cont': 0.202, 'A3_no_queue_sim': 22.75, 'A4_sparse_profile': 0.042}
+
+== selection rule and fixed configurations
+conv regret in repeats: A4-V3 -0.0278 V1-V3 73.949
+cfg         r1_s16_b2048  r1_s16_b512  r1_s4_b2048  r1_s4_b512  r1_s64_b2048  r1_s64_b512  r2_s16_b2048  r2_s16_b512  r2_s4_b2048  r2_s4_b512  r2_s64_b2048  r2_s64_b512
+set  trace                                                                                                                                                              
+exp2 code         20.671        7.322       17.028      15.909        27.539        7.538         1.473        0.848        0.697       0.262         1.446        0.882
+     conv          6.660        6.143       67.605      67.021         6.794        3.350         0.389        0.389        2.570       2.712         0.389        0.389
+mean chat          4.123        3.292       65.927      65.229         3.430        3.323         0.389        0.389        2.113       2.214         0.389        0.389
+     code         22.097        8.281       19.870      18.711        29.410        8.232         1.371        0.793        1.081       0.222         1.354        0.709
+     conv          8.220        7.635       75.153      74.320         7.254        4.070         0.361        0.361        2.164       2.216         0.361        0.361
+fixed best on Exp2 conv: ['r2_s16_b2048', 'r2_s16_b512', 'r2_s64_b2048', 'r2_s64_b512'] -> chat {'r2_s16_b2048': 0.389, 'r2_s16_b512': 0.389, 'r2_s64_b2048': 0.389, 'r2_s64_b512': 0.389} avg 0.389 | best possible fixed on chat 0.389
+
+== conv+code only (the 36 Experiment 2 scenarios), per measurement set
+exp2 
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      41.465  21.132  63.889  25.000  58.544  434.953  290.002
+V1_sparse_coarse   41.465  21.132  63.889  25.000  51.912  434.953  290.002
+V2_medium_cb        0.090   0.054   5.556  80.556   8.245    0.949    0.740
+V3_dense_full       0.095   0.073   5.556  77.778  11.209    1.000    1.000
+A1_no_phase_sep    16.466  12.590  55.556  33.333  55.227  172.721  172.777
+A2_no_batch_cont    0.662   0.484  13.889  75.000  15.198    6.944    6.646
+A3_no_queue_sim    41.465  21.132  63.889  25.000  53.212  434.953  290.002
+A4_sparse_profile   0.081   0.059   5.556  77.778  16.220    0.854    0.809
+   A4_sparse_profile {'diff': -0.0139, 'lo': -0.0417, 'hi': 0.0, 'lo90': -0.0417, 'hi90': 0.0, 'p': 1.0, 'worse': 0.0, 'better': 1.0}
+   A2_no_batch_cont {'diff': 0.5667, 'lo': -0.0278, 'hi': 1.6679, 'lo90': -0.0139, 'hi90': 1.6311, 'p': 0.5, 'worse': 3.0, 'better': 1.0}
+   A1_no_phase_sep {'diff': 16.3706, 'lo': 6.4657, 'hi': 28.4512, 'lo90': 7.7141, 'hi90': 26.3698, 'p': 0.0005, 'worse': 22.0, 'better': 1.0}
+   A3_no_queue_sim {'diff': 41.3698, 'lo': 14.5161, 'hi': 72.7337, 'lo90': 17.4865, 'hi90': 67.4828, 'p': 0.0005, 'worse': 26.0, 'better': 1.0}
+rep1 
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      46.449  23.624  66.667  22.222  59.284  255.285  185.975
+V1_sparse_coarse   46.449  23.624  66.667  22.222  52.672  255.285  185.975
+V2_medium_cb        0.172   0.103   8.333  86.111   8.729    0.947    0.812
+V3_dense_full       0.182   0.127   8.333  83.333  10.405    1.000    1.000
+A1_no_phase_sep    19.154  14.191  61.111  27.778  56.096  105.273  111.717
+A2_no_batch_cont    1.024   0.761  16.667  77.778  14.885    5.626    5.995
+A3_no_queue_sim    46.449  23.624  66.667  22.222  53.989  255.285  185.975
+A4_sparse_profile   0.168   0.113   8.333  83.333  14.223    0.924    0.891
+   A4_sparse_profile {'diff': -0.0139, 'lo': -0.0417, 'hi': 0.0, 'lo90': -0.0417, 'hi90': 0.0, 'p': 1.0, 'worse': 0.0, 'better': 1.0}
+   A2_no_batch_cont {'diff': 0.8416, 'lo': -0.026, 'hi': 2.4915, 'lo90': -0.013, 'hi90': 2.4553, 'p': 0.5, 'worse': 4.0, 'better': 1.0}
+   A1_no_phase_sep {'diff': 18.9724, 'lo': 8.1028, 'hi': 31.8864, 'lo90': 9.5901, 'hi90': 29.6033, 'p': 0.0005, 'worse': 24.0, 'better': 1.0}
+   A3_no_queue_sim {'diff': 46.2671, 'lo': 17.2919, 'hi': 80.3515, 'lo90': 20.5477, 'hi90': 74.543, 'p': 0.0005, 'worse': 27.0, 'better': 1.0}
+rep2 
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      46.611  23.617  66.667  22.222  60.770  228.011  184.467
+V1_sparse_coarse   46.611  23.617  66.667  22.222  54.303  228.011  184.467
+V2_medium_cb        0.199   0.102   8.333  86.111   8.643    0.973    0.794
+V3_dense_full       0.204   0.128   8.333  83.333  10.464    1.000    1.000
+A1_no_phase_sep    19.251  14.172  61.111  27.778  57.616   94.173  110.689
+A2_no_batch_cont    1.084   0.777  16.667  77.778  14.700    5.303    6.069
+A3_no_queue_sim    46.611  23.617  66.667  22.222  55.671  228.011  184.467
+A4_sparse_profile   0.191   0.114   8.333  83.333  13.415    0.932    0.892
+   A4_sparse_profile {'diff': -0.0139, 'lo': -0.0417, 'hi': 0.0, 'lo90': -0.0417, 'hi90': 0.0, 'p': 1.0, 'worse': 0.0, 'better': 1.0}
+   A2_no_batch_cont {'diff': 0.8796, 'lo': -0.0218, 'hi': 2.5298, 'lo90': -0.0109, 'hi90': 2.4588, 'p': 0.5, 'worse': 4.0, 'better': 1.0}
+   A1_no_phase_sep {'diff': 19.0466, 'lo': 8.1693, 'hi': 32.0135, 'lo90': 9.5994, 'hi90': 29.7255, 'p': 0.0005, 'worse': 24.0, 'better': 1.0}
+   A3_no_queue_sim {'diff': 46.4063, 'lo': 17.2726, 'hi': 80.6136, 'lo90': 20.5505, 'hi90': 74.7534, 'p': 0.0005, 'worse': 27.0, 'better': 1.0}
+mean 
+                         R      Rt    miss    top1    mape       xR      xRt
+variant                                                                    
+V0_analytical      46.516  23.604  66.667  22.222  60.351  233.308  182.572
+V1_sparse_coarse   46.516  23.604  66.667  22.222  53.634  233.308  182.572
+V2_medium_cb        0.187   0.104   8.333  88.889   8.342    0.936    0.801
+V3_dense_full       0.199   0.129   8.333  86.111  10.083    1.000    1.000
+A1_no_phase_sep    19.170  14.167  61.111  27.778  57.175   96.153  109.578
+A2_no_batch_cont    1.064   0.774  16.667  80.556  14.264    5.339    5.986
+A3_no_queue_sim    46.516  23.604  66.667  22.222  55.175  233.308  182.572
+A4_sparse_profile   0.185   0.115   8.333  86.111  13.335    0.930    0.893
+   A4_sparse_profile {'diff': -0.0139, 'lo': -0.0417, 'hi': 0.0, 'lo90': -0.0417, 'hi90': 0.0, 'p': 1.0, 'worse': 0.0, 'better': 1.0}
+   A2_no_batch_cont {'diff': 0.865, 'lo': -0.0242, 'hi': 2.5241, 'lo90': -0.0121, 'hi90': 2.4706, 'p': 0.5, 'worse': 4.0, 'better': 1.0}
+   A1_no_phase_sep {'diff': 18.971, 'lo': 8.1501, 'hi': 31.8559, 'lo90': 9.5843, 'hi90': 29.6014, 'p': 0.0005, 'worse': 24.0, 'better': 1.0}
+   A3_no_queue_sim {'diff': 46.3162, 'lo': 17.2457, 'hi': 80.4844, 'lo90': 20.49, 'hi90': 74.6446, 'p': 0.0005, 'worse': 27.0, 'better': 1.0}
+
+== sensitivity: first request on each replica dropped (cold start)
+P99 TTFT changed by >10%: 6 of 576
+variant  V0_analytical  V1_sparse_coarse  V2_medium_cb  V3_dense_full  A1_no_phase_sep  A2_no_batch_cont  A3_no_queue_sim  A4_sparse_profile
+trace                                                                                                                                       
+chat            65.234            65.234         0.059          0.059            9.258             1.533           65.234              0.059
+code            18.710            18.710         0.028          0.028           18.710             0.028           18.710              0.028
+conv            74.338            74.338         0.346          0.372           19.639             2.103           74.338              0.344
+range % median/p90/max {'p99_ttft_ms': 1.88, 'p99_tpot_ms': 1.25, 'p99_e2e_s': 1.24} {'p99_ttft_ms': 11.29, 'p99_tpot_ms': 7.37, 'p99_e2e_s': 10.83} {'p99_ttft_ms': 39.6, 'p99_tpot_ms': 33.1, 'p99_e2e_s': 23.2}
+oracle unchanged by dropping them: 54 of 54
+
+== A4 minus the fixed configurations tied on Experiment 2 conv
+chat fixed-A4 0.33 95% [0.25, 0.413] p 0.0312 per workload [0.311, 0.333, 0.333, 0.167, 0.5, 0.333]
+all fixed-A4 0.459 95% [0.13, 0.903] p 0.0078 per workload [0.311, 0.333, 0.333, 0.801, -0.566, -0.826, 0.333, 0.167, 0.35, 3.575, 0.5, 0.167, 0.5, 0.333, 0.333, 0.782, 0.5, 0.333]
+
+== lambda sensitivity, all 54, R for A4/V3/A2
+1 {'A4_sparse_profile': np.float64(0.039), 'V3_dense_full': np.float64(0.036), 'A2_no_batch_cont': np.float64(0.119)}
+3 {'A4_sparse_profile': np.float64(0.058), 'V3_dense_full': np.float64(0.065), 'A2_no_batch_cont': np.float64(0.374)}
+30 {'A4_sparse_profile': np.float64(0.421), 'V3_dense_full': np.float64(0.421), 'A2_no_batch_cont': np.float64(3.695)}
+100 {'A4_sparse_profile': np.float64(1.36), 'V3_dense_full': np.float64(1.36), 'A2_no_batch_cont': np.float64(12.36)}
+cross-check with notebook 7b max diff 0.00039
+cross-check with notebook small max diff 0.00046
